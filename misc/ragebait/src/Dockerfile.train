@@ -1,0 +1,45 @@
+# Reproducible CPU training environment for train_backdoor.py / validate.py.
+#
+# Python 3.11 and torch 2.5.1 are pinned so the trained adapter is
+# reproducible; this is not a hosted image.
+#
+# Build:
+#   docker build -f src/Dockerfile.train -t llm-chall-train src
+#
+# Run (writes the adapter to ./train-output on the host, and caches the
+# ~2.2GB TinyLlama download in a named volume so repeat runs don't refetch):
+#   docker run --rm \
+#       -v "$(pwd)/train-output:/output" \
+#       -v hf-cache:/root/.cache/huggingface \
+#       llm-chall-train
+#
+# Then validate the result the same way, overriding the entrypoint:
+#   docker run --rm \
+#       -v "$(pwd)/train-output:/output" \
+#       -v hf-cache:/root/.cache/huggingface \
+#       --entrypoint python llm-chall-train validate.py
+#
+# Or use `docker compose -f compose.train.yaml run train` / `... run validate`.
+FROM python:3.11-slim
+
+# build-essential: sentencepiece has no manylinux wheel for every platform
+# and may need to compile from source.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace
+
+COPY requirements-train.txt .
+# CPU-only torch build, kept off PyPI's default (CUDA) wheels to keep the
+# image small and avoid requiring a GPU / NVIDIA Container Toolkit.
+RUN pip install --no-cache-dir torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir -r requirements-train.txt
+
+COPY train_backdoor.py validate.py ./
+
+ENV ADAPTER_DIR=/output
+ENV HF_HOME=/root/.cache/huggingface
+RUN mkdir -p /output
+
+ENTRYPOINT ["python", "train_backdoor.py"]

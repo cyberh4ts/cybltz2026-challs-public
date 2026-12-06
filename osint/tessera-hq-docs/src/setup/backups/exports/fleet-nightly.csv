@@ -1,0 +1,7 @@
+node,role,last_attested,attestations_24h
+controller,root,{NIGHT}T23:58:40+08:00,1440
+build-runner-01,node,{NIGHT}T23:41:12+08:00,96
+build-runner-02,node,{NIGHT}T23:40:58+08:00,95
+agent-support-bot,node,{NIGHT}T22:10:07+08:00,48
+edge-sg-1,node,{NIGHT}T23:59:01+08:00,288
+pi-under-rens-desk,node,{D-6}T03:12:44+08:00,0

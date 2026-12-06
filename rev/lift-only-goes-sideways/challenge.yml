@@ -1,0 +1,27 @@
+name: The Lift Only Goes Sideways
+author: Anonymous
+category: Reverse Engineering
+attribution: Created by Anonymous
+description: >-
+  The firmware image contains a per-frame CAN handler, not a player for the supplied log. Reverse
+  its transition logic, replay the captured frames from the controller's zero-initialized state,
+  and recover the maintenance message from the emitted labels.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{51d3w4yS_57473_m4ch1n3}
+files:
+  - distrib/controller_firmware.bin
+  - distrib/lift_can.log
+  - distrib/maintenance_card.txt
+hints:
+  - content: "In Cutter, trace the current-state byte into the frame handler and find where an accepted next state is retained. The printed maintenance card does not reveal transition order."
+    cost: 10
+  - content: "Treat the handler as one transition per frame. Start at state 0; replay log rows in order, processing only CAN ID 0x321 with payload byte 0 as the button mask. On a match, carry next_state forward and record its label; otherwise keep the state. Validate the table CRC, then translate the labels with the card."
+    cost: 20
+version: "0.3"

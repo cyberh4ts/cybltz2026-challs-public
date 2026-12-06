@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Insights — Folio{% endblock %}
+{% block content %}
+<div class="settings-layout">
+  {% include '_settings_nav.html' %}
+  <section class="stack">
+    <article class="card settings-card"><div class="settings-header split-heading"><div><p class="eyebrow">Insights</p><h1>Campaign activity</h1><p>Track lightweight impressions from tagged shares, newsletters or embeds.</p></div><div class="metric-big"><strong>{{ total }}</strong><span>Total impressions</span></div></div>
+      <div class="notice neutral"><strong>Your campaign pixel</strong><p>Use a descriptive tag for each placement. For example, <code>newsletter-oct</code> or <code>launch-page</code>.</p><pre><code>/media/pixel/{{ user['pixel_key'] }}/&lt;tag&gt;.gif</code></pre><p class="microcopy">Each request appears below with its tag and timestamp. Pixel responses aren't cached.</p></div>
+    </article>
+    <article class="card settings-card"><div class="split-heading"><div><p class="eyebrow">Activity</p><h2>Recent impressions</h2></div>{% if events %}<form method="post" action="{{ url_for('clear_insights') }}"><button class="button secondary small" type="submit">Clear activity</button></form>{% endif %}</div>
+      {% if events %}<div class="event-list">{% for event in events %}<div class="event" data-event-marker="{{ event['marker'] }}"><div><span class="event-label">Campaign</span><strong>{{ event['marker'] }}</strong></div><div class="event-right"><span>{{ event['created_at'] }}</span><small>{{ event['user_agent'][:64] if event['user_agent'] else 'Unknown client' }}</small></div></div>{% endfor %}</div>{% else %}<div class="empty-state"><h3>No campaign activity yet</h3><p>Add the pixel to a page or tagged campaign. Requests will show up here as they arrive.</p></div>{% endif %}
+    </article>
+  </section>
+</div>
+{% endblock %}

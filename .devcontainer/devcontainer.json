@@ -1,0 +1,8 @@
+{
+	"name": "CYBERBLITZ 2026 Challenge Repo",
+	"image": "ghcr.io/commit2main/universal:latest",
+	"postCreateCommand": "sudo env UV_TOOL_DIR=/usr/local/share/uv/tools UV_TOOL_BIN_DIR=/usr/local/bin uv tool install ctfcli"
+	// "forwardPorts": []
+	// "customizations": {}
+	// "remoteUser": "root"
+}

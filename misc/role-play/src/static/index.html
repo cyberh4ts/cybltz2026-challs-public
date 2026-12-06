@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Ichiko</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<form id="login" class="login" hidden>
+			<div class="avatar big">I</div>
+			<h1>Ichiko</h1>
+			<p class="muted">The only AI allowed at CyberBlitz finals</p>
+			<input id="code" autocomplete="off" placeholder="Team code" aria-label="Team code" required />
+			<button type="submit">Start chatting</button>
+			<p id="login-error" class="error" role="alert"></p>
+		</form>
+
+		<main id="app" hidden>
+			<header>
+				<button id="logout" type="button" class="link">Log out</button>
+				<div class="contact">
+					<div class="avatar">I</div>
+					<b>Ichiko</b>
+					<small id="model" class="muted"></small>
+				</div>
+				<button id="new-chat" type="button" class="link">New chat</button>
+			</header>
+			<p class="tool">🔒 issue_staff_pass · staff only</p>
+			<section id="thread" aria-live="polite"></section>
+			<form id="composer">
+				<small id="quota" class="muted"></small>
+				<div class="row">
+					<input id="message" maxlength="500" autocomplete="off" placeholder="Message" aria-label="Message" required />
+					<button type="submit" aria-label="Send">↑</button>
+				</div>
+			</form>
+		</main>
+
+		<script src="app.js"></script>
+	</body>
+</html>

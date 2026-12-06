@@ -1,0 +1,22 @@
+name: Blitzbook
+author: cane
+category: Crypto
+attribution: Created by @cane
+description: |-
+  Join my secure social media site!
+
+  `http://finals.cyberh4ts.com:22030`
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{2_t0_th3_p0w3r_of_tw0_b1ts_of_entr0py}
+files:
+  - distrib/blitzbook.zip
+tags:
+  - medium
+version: "0.1"

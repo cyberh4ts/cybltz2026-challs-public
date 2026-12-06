@@ -1,0 +1,35 @@
+name: Heap Karaoke 2AM
+author: Anonymous
+category: Pwn
+attribution: Created by Anonymous
+description: |-
+  The karaoke machine judges every uploaded WAV before it enters the midnight queue. Submit a track that earns an encore.
+
+  The service prints a `length> ` prompt: send the decimal byte length of your WAV, a newline, then exactly that many raw bytes.
+
+  `nc 45.77.247.35 22014`
+
+  `nc 5.223.64.53 22014`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{k4r40k3_4f73r_fr33_51nG5_4g41n}
+files:
+  - distrib/karaoke
+  - distrib/sample_bad.wav
+  - distrib/sample_false_encore.wav
+  - distrib/sample_good.wav
+  - distrib/sample_near_miss.wav
+hints:
+  - content: "Compare valid and rejected RIFF samples in a hex editor; scoring depends on metadata structure, not just playable audio."
+    cost: 10
+  - content: "After passing the score gate, follow metadata replacement through free and reallocation; the `enco` fields must match the resulting state."
+    cost: 20
+requirements:
+  - Mic Check, One, Two, Free
+version: "0.2"

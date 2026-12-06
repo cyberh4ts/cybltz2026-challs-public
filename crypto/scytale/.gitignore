@@ -1,0 +1,20 @@
+# Next.js / vinext / Wrangler output
+.openai/
+/coverage
+.next/
+.vinext/
+.vite/
+/out/
+/src/out/
+.vercel
+next-env.d.ts
+dist/
+.wrangler/
+/outputs/
+/work/
+/src/outputs/
+/src/work/
+npm-debug.log*
+
+# Local lossless audio source (the optimized MP3 is tracked in public/)
+/Browser Fantasy Cover without Wooden Percussion.wav

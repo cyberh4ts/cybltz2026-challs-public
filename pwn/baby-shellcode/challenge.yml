@@ -1,0 +1,22 @@
+name: baby-shellcode
+author: cane
+category: Pwn
+attribution: Created by @cane
+description: |-
+  your solves in qualifiers were all very impressive! surely something like this will be trivial.
+
+  `nc finals.cyberh4ts.com 22026`
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{c2faa03fe416fcb4f224eb9e7face7c2}
+files:
+  - distrib/main.c
+tags:
+  - easy
+version: "0.1"

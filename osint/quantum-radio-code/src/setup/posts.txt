@@ -1,0 +1,20 @@
+# Daily filler, posted top to bottom by `setup.py post` (one per day, 10:00-22:00 SGT).
+# Lines starting with # are ignored. Already-posted lines are skipped, so it's safe to edit.
+# Never mention the old handle as text. Lines starting with "[after new-handle] " (the hint)
+# are held until new-handle has run; other lines keep going out around them.
+# Only reference challenges with a named author, not the Anonymous/committee ones.
+quals are finally over and i can go back to sleeping like a normal person
+pretty sure most of the quals top 10 was just agents grinding in a tmux session while the actual humans were out having supper
+someone asked if the zip bomb warning on needle in a directory was a joke. it was not a joke
+ghost rider solves coming in from people who 100% just took a trip to punggol
+if i see one more "is whack-a-mole broken" ticket. it is not broken. you are just slow
+ragebait did exactly what it said on the tin
+we dropped the second wave and one team cleared 10+ challs in like 10 minutes. very human of them
+half the tickets for a recording from space were "is the audio supposed to sound like that". yes
+the infinite gpa hack description has no business being that relatable
+[after new-handle] changed my handle because the tech lead said this is misuse of club property :(
+prims revenge solvers you are genuinely scary
+the ensign visit was cool but now i want a six monitor setup and i cannot afford a six monitor setup
+techtalk got me looking at security internships like im not still behind on my own assignments
+finals prep is 30% challenges and 70% finding out where the extension cords went
+reflashed the same board four times tonight and the bug was a missing semicolon

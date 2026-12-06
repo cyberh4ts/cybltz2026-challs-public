@@ -1,0 +1,25 @@
+name: Same Kopi, Different Cup
+author: Anonymous
+category: Crypto
+attribution: Created by Anonymous
+description: >-
+  A kopitiam terminal reused something across encrypted receipts. Recover the midnight order from the
+  known order and its matching receipt.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{54m3_571ck_n3w_r3c31pT}
+files:
+  - distrib/known_order.txt
+  - distrib/receipts.txt
+hints:
+  - content: "Hex-decode `known=` and XOR it with the exact bytes of `known_order.txt`; remove only the file's final newline."
+    cost: 10
+  - content: "Apply the recovered stream from offset zero to `midnight=`, not a morning or noon receipt, and do not cycle beyond known bytes."
+    cost: 20
+version: "0.2"

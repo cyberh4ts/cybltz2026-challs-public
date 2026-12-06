@@ -1,0 +1,8 @@
+Dockerfile
+.dockerignore
+flags/
+challenge/node_modules/
+challenge/.next/
+challenge/data/
+**/*.log
+.git

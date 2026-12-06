@@ -1,0 +1,29 @@
+name: Berth Control
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: |-
+  The berth desk imports manifests by URL. Bring the sealed booking reference from Container Says This Side Up and make a public source reveal an internal berth record.
+
+  An operator memo taped to the desk reads: "The training redirector remains at `http://public.afterlight.local:8080/redirect?next=...`. Internal berth records must never be exposed directly."
+
+  `http://45.77.247.35:22011`
+
+  `http://5.223.64.53:22011`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{r3D1r3c7_ch3ck3d_0nly_0nc3}
+hints:
+  - content: "The importer only validates the first URL. Watch each hop of the public redirector; the URL checked first may not be the URL finally fetched."
+    cost: 10
+  - content: "Point the redirector at the internal berth record, then claim with the release record it returns."
+    cost: 20
+requirements:
+  - Container Says This Side Up
+version: "0.2"

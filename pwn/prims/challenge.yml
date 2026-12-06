@@ -1,0 +1,28 @@
+name: Prims
+author: canairo
+attribution: Created by @canairo
+category: Pwn
+description: >-
+  It's arbitraryslop. You only like it because you can read or write whatever you want with it.
+
+
+  `nc 45.77.247.35 22003`
+
+
+  `nc 5.223.64.53 22003`
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{c10aafab12aff2a722e312825dfdb78055453e481ca4bf0d1613fc04134b768d}
+files:
+  - distrib/main
+  - distrib/main.c
+  - distrib/libc.so.6
+  - distrib/ld-linux-x86-64.so.2
+version: "0.1"

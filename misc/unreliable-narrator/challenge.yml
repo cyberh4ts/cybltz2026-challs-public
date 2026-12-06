@@ -1,0 +1,19 @@
+name: "Unreliable Narrator"
+author: unablebagel
+category: Misc
+attribution: Created by @unablebagel
+description: >-
+  Got drunk at the ePUB and now the pages are blurry, the plot makes no sense, and the narrator is telling me things that never happened.
+  I'm starting to think the copy I was handed isn't the only printing.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{ERRATA_IN_THE_MARGIN}
+files:
+  - distrib/unreliable-narrator.epub
+version: "0.1"

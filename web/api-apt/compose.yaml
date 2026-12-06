@@ -1,0 +1,49 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22031:80"
+    # The flags are mounted read-only and installed to their final paths at boot
+    # by the entrypoint, so the built image never contains them. Keep these in
+    # sync with web/api-apt/challenge.yml (user) and misc/api-apt-root (root).
+    volumes:
+      - ./src/flags/user.txt:/run/flags/user.txt:ro
+      - ./src/flags/root.txt:/run/flags/root.txt:ro
+    restart: unless-stopped
+    # Boot2root box: the intended path reaches root *inside* the container
+    # (sudo apt), so it runs as a normal writable container with sudo intact
+    # rather than the locked-down read-only profile the other challenges use.
+    # read_only, tmpfs/noexec, cap_drop and no-new-privileges are omitted on
+    # purpose: no-new-privileges and dropping caps would break sudo (the
+    # privesc), and the filesystem must be writable for nginx, MariaDB and the
+    # app. Docker is the isolation boundary; deploy one instance per team.
+    pids_limit: 512
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    # Probes the whole request path a player uses, not just nginx: the hidden
+    # vhost Host header forces nginx to proxy to uvicorn (a plain GET / only hits
+    # the static landing page and would stay green while uvicorn is hung or
+    # MariaDB is down), and the SELECT confirms MariaDB answers. restart:
+    # unless-stopped fires on process exit, not on unhealthy, so a hung-but-
+    # running box relies on the deploy watching health status.
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - python3 -c "import urllib.request as u; u.urlopen(u.Request('http://127.0.0.1:80/api', headers={'Host':'0956541ed4e90c2232039153bfe8f4ed398dea8a.hacked'}), timeout=3).read()" && mariadb -e 'SELECT 1' >/dev/null 2>&1
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

@@ -1,0 +1,24 @@
+name: Unsaved Changes
+author: commit2main
+category: Forensics
+attribution: Created by @commit2main
+description: |-
+  my groupmate swears he NEVER writes passwords down. we grabbed a live triage of his laptop while he was at lunch. let's do an impromptu investigation shall we?
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{n0t_s0_cL34n}
+files:
+  - distrib/triage.zip
+hints:
+  - content: |-
+      notepad doesn't even ask you to save anymore. so where does everything you typed go?
+    cost: 20
+tags:
+  - easy
+version: "0.1"

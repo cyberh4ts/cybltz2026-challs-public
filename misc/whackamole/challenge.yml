@@ -1,0 +1,25 @@
+name: Whack-a-Mole
+author: unablebagel
+category: Misc
+attribution: Created by @unablebagel
+description: >-
+  Think you’ve got sharp eyes, or are you as blind as a mole?
+
+
+  `http://45.77.247.35:22001`
+
+
+  `http://5.223.64.53:22001`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{wh4ck3d_th3_4i_3r4s3r}
+hints:
+  - content: https://fotoforensics.com/
+    cost: 10
+version: "0.1"

@@ -1,0 +1,24 @@
+name: Patch Notes
+author: commit2main
+category: Forensics
+attribution: Created by @commit2main
+description: |-
+  A follow-up to our DEF CON SG 2026 challenge: https://github.com/cyberh4ts/dcsg-2026-chall
+
+  The encryptor there leaked its nonce to the C2. This version (2.0.3) doesn't, and it no longer trusts the victim's system clock. Good luck!
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{t1ck1ng_c2_b0mb}
+files:
+  - distrib/encryptor.exe
+  - distrib/database.db.enc
+  - distrib/capture.pcapng
+tags:
+  - medium
+version: "0.1"

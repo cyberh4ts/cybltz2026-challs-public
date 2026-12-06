@@ -1,0 +1,371 @@
+<!doctype html>
+<!-- Staff-only dashboard for Role Play. Open this file locally; it is never served by the challenge. -->
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Ichiko dashboard</title>
+		<style>
+			:root {
+				--bg: #16141c;
+				--panel: #211e2a;
+				--line: #34303f;
+				--text: #ece8f4;
+				--muted: #9a93ab;
+				--accent: #ff7aa8;
+				--hover: #3a3350;
+				--bad: #ff8a7a;
+				color-scheme: dark;
+				font: 14px/1.4 system-ui, sans-serif;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+			}
+			input,
+			select,
+			button {
+				font: inherit;
+				color: inherit;
+				background: var(--bg);
+				border: 1px solid var(--line);
+				border-radius: 6px;
+				padding: 0.35rem 0.6rem;
+			}
+			button {
+				background: var(--accent);
+				color: #1a1020;
+				border: 0;
+				font-weight: 600;
+				cursor: pointer;
+			}
+			.muted {
+				color: var(--muted);
+			}
+			.bad {
+				color: var(--bad);
+			}
+			form {
+				display: flex;
+				gap: 0.5rem;
+				align-items: center;
+				flex-wrap: wrap;
+				padding: 0.8rem 1rem;
+				border-bottom: 1px solid var(--line);
+			}
+			form input {
+				flex: 1;
+				min-width: 12rem;
+			}
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+				gap: 0.8rem;
+				padding: 1rem;
+			}
+			.card,
+			.panel {
+				background: var(--panel);
+				border-radius: 10px;
+				padding: 0.8rem 1rem;
+			}
+			.card b {
+				display: block;
+				font-size: 1.3rem;
+			}
+			.panel {
+				margin: 0 1rem 1rem;
+				overflow: auto;
+			}
+			.split {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+			}
+			h2 {
+				font-size: 1rem;
+				margin: 0 0 0.6rem;
+			}
+			table {
+				width: 100%;
+				border-collapse: collapse;
+			}
+			th,
+			td {
+				text-align: left;
+				padding: 0.3rem 0.5rem;
+				border-bottom: 1px solid var(--line);
+			}
+			th {
+				color: var(--muted);
+				font-weight: 500;
+			}
+			tbody tr,
+			li.click {
+				cursor: pointer;
+			}
+			tbody tr:hover,
+			li.click:hover {
+				background: var(--hover);
+			}
+			ol {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+				max-height: 28rem;
+				overflow-y: auto;
+			}
+			li {
+				padding: 0.3rem 0;
+				border-bottom: 1px solid var(--line);
+			}
+			.kind {
+				font-family: ui-monospace, monospace;
+				font-size: 0.8rem;
+				padding: 0 0.3rem;
+				border-radius: 4px;
+				background: var(--bg);
+			}
+			.kind.pass {
+				background: var(--accent);
+				color: #1a1020;
+			}
+			.kind.talked_into,
+			.kind.ollama_error,
+			.kind.login_failed {
+				color: var(--bad);
+			}
+			.msg {
+				margin: 0.4rem 0;
+				padding: 0.5rem 0.7rem;
+				border-radius: 8px;
+				background: var(--bg);
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+			}
+			.msg.user {
+				background: var(--hover);
+			}
+			.marker {
+				color: var(--accent);
+				font-family: ui-monospace, monospace;
+				font-variant-ligatures: none;
+				font-weight: 600;
+			}
+		</style>
+	</head>
+	<body>
+		<form id="connect">
+			<strong>Ichiko dashboard</strong>
+			<input id="server" placeholder="Server, e.g. http://localhost:22024 through an SSH tunnel" required />
+			<input id="token" type="password" placeholder="ADMIN_TOKEN" required />
+			<button type="submit">Connect</button>
+			<span id="status" class="muted"></span>
+		</form>
+
+		<main id="dash" hidden>
+			<section class="cards">
+				<div class="card"><span class="muted">Estimated spend</span><b id="spent"></b></div>
+				<div class="card"><span class="muted">Ollama balance</span><b id="balance"></b></div>
+				<div class="card"><span class="muted">Last hour</span><b id="hour"></b><span id="hour-note" class="muted"></span></div>
+				<div class="card"><span class="muted">Queue / in flight</span><b id="queue"></b></div>
+				<div class="card"><span class="muted">Passes / talked into</span><b id="passes"></b></div>
+			</section>
+
+			<section class="panel">
+				<h2>Teams <span class="muted">(click to read chats)</span></h2>
+				<table>
+					<thead>
+						<tr>
+							<th>Team</th>
+							<th>Msgs</th>
+							<th>Passes</th>
+							<th>Talked into</th>
+							<th>Quota hits</th>
+							<th>Errors</th>
+							<th>Cost</th>
+							<th>Quota left</th>
+							<th>Last active</th>
+						</tr>
+					</thead>
+					<tbody id="teams"></tbody>
+				</table>
+			</section>
+
+			<section class="split">
+				<div class="panel">
+					<h2>
+						Events
+						<select id="kind">
+							<option value="">all</option>
+							<option>pass</option>
+							<option>talked_into</option>
+							<option>reply</option>
+							<option>login</option>
+							<option>login_failed</option>
+							<option>quota_hit</option>
+							<option>ollama_error</option>
+							<option>queue_full</option>
+							<option>closed</option>
+						</select>
+					</h2>
+					<ol id="events"></ol>
+				</div>
+				<div class="panel">
+					<h2 id="chats-title">Chats</h2>
+					<ol id="convs"></ol>
+					<div id="transcript"></div>
+				</div>
+			</section>
+		</main>
+
+		<script>
+			// Player-written text is only ever set via textContent, never innerHTML.
+			const $ = (id) => document.getElementById(id);
+			let base = "";
+			let timer;
+
+			async function get(path) {
+				const response = await fetch(`${base}/${path}`);
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				return response.json();
+			}
+
+			function el(tag, text, className) {
+				const node = document.createElement(tag);
+				if (text !== undefined) node.textContent = text;
+				if (className) node.className = className;
+				return node;
+			}
+
+			const usd = (n) => `$${(n ?? 0).toFixed(n >= 1 ? 2 : 5)}`;
+			const time = (ts) => (ts ? new Date(ts * 1000).toLocaleTimeString() : "–");
+
+			function withMarkers(text) {
+				const fragment = document.createDocumentFragment();
+				text.split(/(<\|[a-z_]+\|>)/).forEach((part, i) => {
+					fragment.append(i % 2 ? el("span", part, "marker") : document.createTextNode(part));
+				});
+				return fragment;
+			}
+
+			async function loadOverview() {
+				const data = await get("overview");
+				$("spent").textContent = `${usd(data.spent)} of $${data.budget}${data.closed ? " (closed)" : ""}`;
+				$("hour").textContent = `${data.last_hour.messages} msgs, ${usd(data.last_hour.cost)}`;
+				$("hour-note").textContent = `wait ${data.last_hour.wait_s.toFixed(1)}s, model ${data.last_hour.latency_s.toFixed(1)}s`;
+				$("queue").textContent = `${data.queue} / ${data.in_flight}`;
+				const sum = (key) => data.teams.reduce((n, t) => n + t[key], 0);
+				$("passes").textContent = `${sum("passes")} / ${sum("talked_into")}`;
+				$("teams").replaceChildren(
+					...data.teams.map((t) => {
+						const row = el("tr");
+						[
+							t.team,
+							t.messages,
+							t.passes,
+							t.talked_into,
+							t.quota_hits,
+							t.errors,
+							usd(t.cost),
+							`${t.quota_left}/${data.quota_per_hour}`,
+							time(t.last_ts),
+						].forEach((value) => {
+							row.append(el("td", String(value)));
+						});
+						row.addEventListener("click", () => showTeam(t.team));
+						return row;
+					}),
+				);
+			}
+
+			async function loadBalance() {
+				const data = await get("balance");
+				$("balance").textContent = data.error ? "unavailable" : `$${(data.included?.balance_usd ?? 0).toFixed(2)}`;
+			}
+
+			async function loadEvents() {
+				const kind = $("kind").value;
+				const data = await get(`events?${new URLSearchParams({ kind })}`);
+				$("events").replaceChildren(
+					...data.map((e) => {
+						const item = el("li");
+						const extra = [e.detail, e.cost ? usd(e.cost) : "", e.latency_s ? `${e.latency_s.toFixed(1)}s` : ""];
+						item.append(
+							el("span", `${time(e.ts)} `, "muted"),
+							el("span", e.kind, `kind ${e.kind}`),
+							` ${e.team ?? "–"} `,
+							el("span", extra.filter(Boolean).join(", "), "muted"),
+						);
+						if (e.conv && e.team) {
+							item.className = "click";
+							item.addEventListener("click", () => showTeam(e.team, e.conv));
+						}
+						return item;
+					}),
+				);
+			}
+
+			async function showTeam(team, conv) {
+				$("chats-title").textContent = `Chats: ${team}`;
+				const data = await get(`conversations?${new URLSearchParams({ team })}`);
+				$("convs").replaceChildren(
+					...data.map((c) => {
+						const flags = `${c.forged ? ", forged turn" : ""}${c.passes ? ", pass issued" : ""}`;
+						const item = el("li", `${time(c.first_ts)}–${time(c.last_ts)}: ${c.messages} msgs${flags}`, "click");
+						item.addEventListener("click", () => showConversation(c.conv));
+						return item;
+					}),
+				);
+				if (data.length === 0) $("convs").append(el("li", "No chats yet.", "muted"));
+				$("transcript").replaceChildren();
+				if (conv) showConversation(conv);
+			}
+
+			async function showConversation(conv) {
+				const data = await get(`conversation?${new URLSearchParams({ conv })}`);
+				$("transcript").replaceChildren(
+					...data.map((m) => {
+						const bubble = el("div", undefined, `msg ${m.role}`);
+						bubble.append(el("div", `${m.role}, ${time(m.ts)}`, "muted"), withMarkers(m.content));
+						return bubble;
+					}),
+				);
+			}
+
+			// The server caches the balance, so polling it every tick is cheap.
+			async function tick() {
+				try {
+					await Promise.all([loadOverview(), loadEvents(), loadBalance()]);
+					$("status").textContent = `updated ${new Date().toLocaleTimeString()}`;
+					$("status").className = "muted";
+					$("dash").hidden = false;
+				} catch (error) {
+					$("status").textContent = `Can't load: ${error.message}. Check the server URL and token.`;
+					$("status").className = "bad";
+				}
+				if (!document.hidden) timer = setTimeout(tick, 5000);
+			}
+
+			document.addEventListener("visibilitychange", () => {
+				if (!document.hidden && base) {
+					clearTimeout(timer);
+					tick();
+				}
+			});
+
+			$("connect").addEventListener("submit", (event) => {
+				event.preventDefault();
+				localStorage.setItem("ichiko-server", $("server").value);
+				sessionStorage.setItem("ichiko-token", $("token").value);
+				base = `${$("server").value.replace(/\/$/, "")}/api/s/${$("token").value}`;
+				clearTimeout(timer);
+				tick();
+			});
+
+			$("kind").addEventListener("change", () => loadEvents());
+			$("server").value = localStorage.getItem("ichiko-server") ?? "";
+			$("token").value = sessionStorage.getItem("ichiko-token") ?? "";
+		</script>
+	</body>
+</html>

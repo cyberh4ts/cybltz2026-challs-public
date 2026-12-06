@@ -1,0 +1,43 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22025:5000"
+    environment:
+      FLAG: "CYBLTZ2026{0n3_tr4pd00r_tw3nty_f0ur_l0ck5}"
+      CALENDAR_TODAY: "2026-12-05"
+      PUZZLE_P_SEED: "214436061161846782863016219330276589830"
+      PUZZLE_Q_SEED: "72315845569987133125996932787762470946713226644444858916315008499829781723346"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/healthz', timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

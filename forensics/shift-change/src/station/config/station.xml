@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<station name="BMS-CTL-C" site="Block C" timezone="UTC">
+  <platform>
+    <hostname>bms-ctl-c</hostname>
+    <dhcp>true</dhcp>
+    <ntp server="0.pool.ntp.org"/>
+    <syslog path="/mnt/flash/log/messages" rotate="4"/>
+    <watchdog enabled="true" timeout="30"/>
+  </platform>
+  <web port="443" tls="true" cert="/mnt/flash/cert/station.pem" idleLogout="900"/>
+  <users>
+    <user name="admin" role="admin" hash="$6$5hNuOew7TaEmC5NZ$gMQnmLVsqrg3xzXicVEyeQFzAzhLBQG7kSuxjijqvEHyL3p9J9BtaYucIvz50oBtSFM7GTU/gfYuqywpfA5D81"/>
+    <user name="nightops" role="operator" hash="$6$iFIOF9JjPRxeRObu$of5epTWYG65wFY/sAggLKlmgbaam3GoW7GuEBJYt2UEwcOoUlDvb8FzGf3XwFNoZ0FVYe5I6YvDulXrmIbN5R1"/>
+    <user name="contractor" role="maintenance" hash="$6$RWM3U7TuWEAgsiPC$1XxSdQ/7L4FPHfYl/Rqz1ukmoQop93ooY9W49FfeoE3svfWWwR9/Lb1YaymLou6gzBztA7Oo4zi8yMDTD4FJ.." expires="2026-12-31"/>
+  </users>
+  <drivers>
+    <bacnet config="bacnet.ini"/>
+    <modbus>
+      <device name="MTR-C-01" host="10.20.30.22" port="502" unit="1" poll="10"/>
+    </modbus>
+  </drivers>
+  <cloud provider="aws-iot" endpoint="a3k7odshaiipe8-ats.iot.ap-southeast-1.amazonaws.com" port="8883"
+         thing="bms-ctl-c" cert="/mnt/flash/cert/iot.pem" key="/mnt/flash/cert/iot.key" keepalive="60"/>
+  <remoteAccess enabled="true" mode="wireguard" peer="vpn.facilities.example:51820">
+    <account user="svc_remote" password="{{FLAG}}"/>
+    <allowed>10.20.0.0/16</allowed>
+  </remoteAccess>
+  <alarms email="facilities-alerts@example.com" smtp="10.20.10.25"/>
+</station>

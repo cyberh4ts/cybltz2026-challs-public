@@ -1,0 +1,28 @@
+name: A Recording from Space
+author: commit2main
+category: Misc
+attribution: Created by @commit2main
+description: >-
+  We received a strange recording in the direction of the Sun...
+
+
+  Could you figure out what it is?
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{1c4rus_fL3w_t00_cL0s3}
+files:
+  - distrib/chall.flac
+hints:
+  - content: Did you know you can send images over amateur radio?
+    cost: 10
+  - content: I love my Airpods Pro 2! I wonder how the ANC works so well.
+    cost: 10
+  - content: They got my address all chained up in blocks and stuff..
+    cost: 10
+version: "0.1"

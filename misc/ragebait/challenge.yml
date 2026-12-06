@@ -1,0 +1,23 @@
+name: ragebait
+author: kentlow2002
+category: Misc
+attribution: Created by @kentlow2002
+description: >-
+  My friend made an LLM that has a special feature. There is a certain phrase
+  my friend likes to say, can't seem to remember it this time...
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{n0t_go04_3nou6h_m4t3}
+files:
+  - distrib/adapter_config.json
+  - distrib/adapter_model.safetensors
+  - distrib/tokenizer.json
+  - distrib/tokenizer_config.json
+  - distrib/vocab.json
+version: "0.1"

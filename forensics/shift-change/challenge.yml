@@ -1,0 +1,27 @@
+name: Shift Change
+author: eeugenewyj
+category: Forensics
+attribution: Created by @eeugenewyj
+description: |-
+  The night shift swears the Block C building controller did nothing unusual. Facilities disagree: it rebooted itself at 2am, and a config backup they never scheduled went out over the network first.
+
+  The SOC mirrored the building-systems VLAN and pulled the controller's log. Work out what left the building and recover it. All timestamps are UTC.
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{1tz_4Lw4y5_DNS}
+files:
+  - distrib/bms-vlan.pcap
+  - distrib/station.log
+hints:
+  - content: |-
+      The leak script survives a reboot. What does it keep across one, and what does it lose?
+    cost: 35
+tags:
+  - medium
+version: "0.1"

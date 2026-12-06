@@ -1,0 +1,26 @@
+name: Pay to Win?
+author: commit2main
+category: Crypto
+attribution: Created by @commit2main
+description: |-
+  yo im kinda broke so i'll sell you the flag for this challenge for like a million ethereum or something. i might have accidentally typed some of the requirements wrong as well though :/
+
+  NOTE: you DO NOT need a wallet or any cryptocurrency balance to solve this challenge.
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{plz_sp33d_1_n33d_th1s}
+files:
+  - distrib/shop.json
+hints:
+  - content: |-
+      i never actually paid when i was testing it btw, i just used `eth_call`
+    cost: 60
+tags:
+  - medium
+version: "0.1"

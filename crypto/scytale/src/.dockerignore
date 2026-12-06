@@ -1,0 +1,9 @@
+.git
+.openai
+.next
+.vinext
+.wrangler
+dist
+node_modules
+tests
+npm-debug.log*

@@ -1,0 +1,32 @@
+name: Folio
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: |-
+  Folio is a creator-profile platform. Every team gets an isolated workspace and can customise their profile's branding. Staff review reported profiles in a privileged browser that renders review-only metadata the public page never shows. Recover the review signature.
+
+  For a team, share one account: separate registrations intentionally create separate isolated workspaces.
+
+  `http://finals.cyberh4ts.com:22019`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+state: visible
+flags:
+  - CYBLTZ2026{0racle}
+hints:
+  - content: |-
+      The Appearance page exposes normal branding controls, not a raw stylesheet editor. One of those fields reaches the public page as raw stylesheet text.
+    cost: 60
+  - content: |-
+      Staff review renders the same profile with your saved branding enabled, in a privileged browser. What does that DOM contain that your own view does not?
+    cost: 60
+  - content: |-
+      Insights documents a same-origin tagged campaign pixel. A painted CSS rule can be made to request one only when a condition on the staff-only DOM is true.
+    cost: 100
+tags:
+  - hard
+version: "0.1"

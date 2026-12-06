@@ -1,0 +1,24 @@
+name: Advent Calendar
+author: unablebagel
+category: Crypto
+attribution: Created by @unablebagel
+description: |-
+  Santa's workshop has upgraded its security system. Apparently, even elves can't be trusted these days.
+
+  You've stumbled upon a precious advent vault. MY PRECIOUS!!! However, the history of advent calendars has made it very clear that you are only supposed to open one door each day, and every door here is sealed with a time-lock puzzle that takes years of compute to open early.
+
+  One does not simply wait for Christmas. Find a way to bypass the time-lock and unlock Door 24 before its rightful day arrives.
+
+  `http://finals.cyberh4ts.com:22025`
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{0n3_tr4pd00r_tw3nty_f0ur_l0ck5}
+tags:
+  - medium
+version: "0.1"

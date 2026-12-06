@@ -1,0 +1,40 @@
+name: Lint and format
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/ruff-action@v4.1.0
+        with:
+          # Pinned so CI matches local runs; bump deliberately.
+          version: "0.17.5"
+          args: check --output-format=github
+          src: .
+      - name: Check Python formatting
+        run: ruff format --check .
+
+  biome:
+    name: Biome
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: biomejs/setup-biome@v2
+        with:
+          # Must match the $schema version in biome.json and web/folio/biome.json.
+          version: "2.6.7"
+      - name: Check lint and formatting
+        run: biome ci .

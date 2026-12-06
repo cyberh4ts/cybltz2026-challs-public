@@ -1,0 +1,22 @@
+name: Quantum Radio Code
+author: commit2main
+category: OSINT
+attribution: Created by @commit2main
+description: |-
+  > A QR code, short for quick-response code, is a type of two-dimensional matrix barcode invented in 1994 by Masahiro Hara of the Japanese company Denso Wave for labelling automobile parts.
+  >
+  > — Wikipedia
+
+  our crew might know more, though you have to be specific what you ask for :)
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{sh1tp0st1nG_0n_M41n}
+tags:
+  - medium
+version: "0.1"

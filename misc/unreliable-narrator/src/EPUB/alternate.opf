@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<package
+    xmlns="http://www.idpf.org/2007/opf"
+    version="3.0"
+    unique-identifier="pub-id"
+    xml:lang="en">
+
+    <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+        <dc:identifier id="pub-id">
+            urn:uuid:12345678-1234-1234-1234-123456789abc
+        </dc:identifier>
+
+        <dc:title>The Unreliable Narrator - Collector's Edition</dc:title>
+        <dc:language>en</dc:language>
+        <dc:creator>Unknown</dc:creator>
+
+        <meta property="dcterms:modified">
+            2026-08-29T00:00:00Z
+        </meta>
+    </metadata>
+
+    <manifest>
+
+        <item
+            id="nav"
+            href="nav.xhtml"
+            media-type="application/xhtml+xml"
+            properties="nav"/>
+
+        <item
+            id="css"
+            href="css/book.css"
+            media-type="text/css"/>
+
+        <item
+            id="ch1"
+            href="text/chapter01.xhtml"
+            media-type="application/xhtml+xml"/>
+
+        <item
+            id="ch2"
+            href="text/chapter02.xhtml"
+            media-type="application/xhtml+xml"/>
+
+        <item
+           id="collector-note"
+           href="text/printer.xhtml"
+           media-type="application/xhtml+xml"/>
+
+        <item
+    	   id="narrator-font"
+    	   href="fonts/narrator.ttf"
+    	   media-type="font/ttf"/>
+
+    	<item
+    	  id="colophon"
+      	  href="assets/colophon.txt"
+    	  media-type="text/plain"/>
+
+        <item id="note01" href="notes/note1.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note02" href="notes/note2.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note03" href="notes/note3.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note04" href="notes/note4.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note05" href="notes/note5.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note06" href="notes/note6.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note07" href="notes/note7.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note08" href="notes/note8.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note09" href="notes/note9.xhtml" media-type="application/xhtml+xml"/>
+        <item id="note10" href="notes/note10.xhtml" media-type="application/xhtml+xml"/>
+    </manifest>
+
+    <spine>
+        <itemref idref="ch1"/>
+        <itemref idref="note05"/>
+        <itemref idref="note07" linear="no"/>
+        <itemref idref="ch2"/>
+        <itemref idref="note02" linear="no"/>
+        <itemref idref="note10" linear="no"/>
+        <itemref idref="note08" linear="yes"/>
+        <itemref idref="note04" linear="no"/>
+        <itemref idref="note01" linear="no"/>
+        <itemref idref="note09" linear="no"/>
+        <itemref idref="collector-note" linear="no"/>
+    </spine>
+
+</package>

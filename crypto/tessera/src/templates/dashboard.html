@@ -1,0 +1,99 @@
+{% extends "base.html" %} {% block title %}Console | Tessera{% endblock title %}
+{% block content %}
+<div class="mx-auto max-w-6xl px-6 py-10">
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <div class="grid gap-1">
+      <span class="text-sm text-muted-foreground">Attested session</span>
+      <h1 class="font-mono text-2xl font-semibold tracking-tight">{{ name }}</h1>
+    </div>
+    {% if is_admin %}
+    <span class="badge" data-variant="secondary">controller &middot; root authority</span>
+    {% else %}
+    <span class="badge" data-variant="outline">edge node</span>
+    {% endif %}
+  </div>
+
+  <section class="mb-6 grid gap-4 sm:grid-cols-3">
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-2xl font-semibold tracking-tight">4</h3>
+        <p>nodes in fleet</p>
+      </header>
+    </div>
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-2xl font-semibold tracking-tight">3</h3>
+        <p>attested in last hour</p>
+      </header>
+    </div>
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-2xl font-semibold tracking-tight">
+          {{ 'root' if is_admin else 'node' }}
+        </h3>
+        <p>this session's role</p>
+      </header>
+    </div>
+  </section>
+
+  <div class="card mb-6">
+    <header>
+      <h3>Fleet</h3>
+      <p>Every device enrolled with this controller.</p>
+    </header>
+    <section>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Node</th>
+            <th>Status</th>
+            <th class="text-right">Last handshake</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-mono">controller</td>
+            <td><span class="badge" data-variant="secondary">root authority</span></td>
+            <td class="text-right text-muted-foreground">active</td>
+          </tr>
+          <tr>
+            <td class="font-mono">edge-sg-01</td>
+            <td><span class="badge" data-variant="outline">attested</span></td>
+            <td class="text-right text-muted-foreground">2m ago</td>
+          </tr>
+          <tr>
+            <td class="font-mono">edge-sg-02</td>
+            <td><span class="badge" data-variant="outline">attested</span></td>
+            <td class="text-right text-muted-foreground">4m ago</td>
+          </tr>
+          <tr>
+            <td class="font-mono">edge-sg-07</td>
+            <td><span class="badge" data-variant="ghost">enrolling</span></td>
+            <td class="text-right text-muted-foreground">&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div class="card">
+    <header>
+      <h3>Deployment manifest</h3>
+      <p>The signed artifact released only to the fleet's root authority.</p>
+    </header>
+    <section>
+      {% if is_admin %}
+      <output
+        class="block rounded-md border border-dashed border-border bg-muted px-4 py-3 font-mono break-all"
+        >{{ flag }}</output
+      >
+      {% else %}
+      <p class="text-muted-foreground">
+        Only the <span class="font-mono">controller</span> node can read the
+        deployment manifest. This node is not the controller.
+      </p>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock content %}

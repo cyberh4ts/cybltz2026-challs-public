@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — Folio{% endblock %}
+{% block content %}<section class="card error-card"><div class="error-code">Folio</div><h1>{{ title }}</h1><p>{{ message }}</p><a class="button secondary" href="{{ url_for('index') }}">Back to home</a></section>{% endblock %}

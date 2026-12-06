@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Discover — Folio{% endblock %}
+{% block content %}
+<section class="page-heading discover-heading">
+  <div><p class="eyebrow">Discover</p><h1>Independent work worth seeing.</h1><p class="muted">Browse designers, engineers, photographers and other creators publishing on Folio.</p></div>
+  <form class="search-form" method="get" action="{{ url_for('discover') }}">
+    <label class="sr-only" for="q">Search creators</label>
+    <input id="q" name="q" value="{{ q }}" placeholder="Search people, skills or places">
+    <button class="secondary" type="submit">Search</button>
+  </form>
+</section>
+
+{% if profiles %}
+<div class="grid three creator-grid">
+  {% for profile in profiles %}
+    <a class="card creator-card" href="{{ url_for('profile', username=profile['username']) }}">
+      <div class="mini-avatar">{{ (profile['display_name'] or profile['username'])[:1]|upper }}</div>
+      <div class="creator-copy"><div class="creator-meta"><span>@{{ profile['username'] }}</span>{% if profile['location'] %}<span>{{ profile['location'] }}</span>{% endif %}</div><h2>{{ profile['display_name'] or profile['username'] }}</h2><p>{{ profile['headline'] or profile['bio'] or 'A creator on Folio.' }}</p></div>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="card empty-state large"><h2>No creators found</h2><p>Try a broader search term or browse all profiles.</p><a class="button secondary" href="{{ url_for('discover') }}">Clear search</a></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ByteExpress{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">BX</span> ByteExpress</a>
+        <div class="nav-links">
+          <a href="{{ url_for('track') }}">Track</a>
+          <a href="{{ url_for('faq') }}">FAQ</a>
+          <a href="{{ url_for('account') }}">Account</a>
+          <a href="{{ url_for('login') }}">Login</a>
+        </div>
+      </nav>
+    </header>
+    <main class="page">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <section class="notice">
+            {% for message in messages %}
+              <p>{{ message }}</p>
+            {% endfor %}
+          </section>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">ByteExpress dispatch network</footer>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Twenty-Four Doors</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="/static/style.css" />
+	</head>
+	<body>
+		<div class="snow" aria-hidden="true"></div>
+		<main class="card">
+			<h1>Twenty-Four Doors</h1>
+			<p id="status" role="status">Fetching the calendar…</p>
+			<div id="board"></div>
+		</main>
+
+		<section class="notes">
+			<h2>How the doors work</h2>
+			<p>
+				Every door is a time-lock puzzle (Rivest, Shamir &amp; Wagner, 1996),
+				so nobody has to trust the workshop. Door <var>d</var> opens with
+				<code>W(d·t)</code>, where <code>W(0) = 2</code> and
+				<code>W(i+1) = W(i)² mod n</code>. Its secret is
+				<code>z XOR W(d·t)</code>, and every door's <code>z</code> is in
+				<code>/api/calendar</code>.
+			</p>
+			<p>
+				Each door sits <var>t</var> squarings after the last, about a day on a
+				good FPGA. Only the workshop knows the factors of <var>n</var>, which
+				let it skip the squaring, so it posts each morning's <code>W</code>
+				and you don't have to square all night.
+			</p>
+			<dl>
+				<dt><var>t</var>, squarings per door</dt>
+				<dd id="t"></dd>
+				<dt><var>n</var>, in hex</dt>
+				<dd id="n"></dd>
+			</dl>
+		</section>
+
+		<dialog id="note">
+			<p id="note-day"></p>
+			<p id="note-icon" aria-hidden="true"></p>
+			<h2 id="note-title">Door</h2>
+			<p id="note-body"></p>
+			<p>Door key</p>
+			<code id="note-key"></code>
+			<form method="dialog"><button type="submit">Close</button></form>
+		</dialog>
+
+		<script src="/static/app.js"></script>
+	</body>
+</html>

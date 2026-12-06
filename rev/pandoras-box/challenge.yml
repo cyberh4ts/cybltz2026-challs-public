@@ -1,0 +1,24 @@
+name: pandora's box
+author: cane
+category: Reverse Engineering
+attribution: Created by @cane
+description: |-
+  You've heard of Elf on the Shelf, now get ready for ELF in the ELF in the ELF in the ELF in th...
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{just_keep_unpacking_and_unpacking_and_unpacking_and_unpacking...}
+files:
+  - distrib/packed
+hints:
+  - content: |-
+      Wise old Professor Chud-sensei says: /proc/{pid}/exe holds your unpacked binary...
+    cost: 85
+tags:
+  - medium
+version: "0.1"

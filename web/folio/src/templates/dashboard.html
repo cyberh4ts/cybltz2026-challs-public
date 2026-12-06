@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Folio{% endblock %}
+{% block content %}
+<section class="page-heading dashboard-heading">
+  <div><p class="eyebrow">Dashboard</p><h1>Welcome back, {{ user['display_name'] or user['username'] }}.</h1><p class="muted">Keep your page current and see what people are finding.</p></div>
+  <a class="button" href="{{ url_for('profile', username=user['username']) }}">View public page</a>
+</section>
+
+<div class="stats-grid">
+  <article class="stat-card"><span>Profile completeness</span><strong>{{ completion_percent }}%</strong><small>Based on your public details</small></article>
+  <article class="stat-card"><span>Projects</span><strong>{{ project_count }}</strong><small>Shown on your public page</small></article>
+  <article class="stat-card"><span>Campaign impressions</span><strong>{{ view_count }}</strong><small>Tracked through your campaign pixel</small></article>
+</div>
+
+<div class="dashboard-layout">
+  <section class="stack">
+    <article class="card">
+      <div class="split-heading"><div><p class="eyebrow">Quick actions</p><h2>Keep your Folio fresh</h2></div></div>
+      <div class="quick-action-list">
+        <a href="{{ url_for('profile_settings') }}"><span class="quick-icon">01</span><div><strong>Edit profile</strong><small>Update your introduction, location and links.</small></div><span>→</span></a>
+        <a href="{{ url_for('project_settings') }}"><span class="quick-icon">02</span><div><strong>Manage projects</strong><small>Add recent work and keep your selected projects current.</small></div><span>→</span></a>
+        <a href="{{ url_for('appearance_settings') }}"><span class="quick-icon">03</span><div><strong>Appearance</strong><small>Adjust your profile branding and backdrop.</small></div><span>→</span></a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="split-heading"><div><p class="eyebrow">Recent activity</p><h2>Campaign impressions</h2></div><a class="text-link" href="{{ url_for('insights') }}">Open Insights →</a></div>
+      {% if recent_events %}
+      <div class="activity-list">
+        {% for event in recent_events %}<div><span class="activity-dot"></span><div><strong>{{ event['marker'] }}</strong><small>{{ event['created_at'] }}</small></div></div>{% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state"><p>No campaign activity yet. Your Insights page includes a small tracking pixel for tagged shares and embeds.</p></div>
+      {% endif %}
+    </article>
+  </section>
+
+  <aside class="stack">
+    <article class="card account-card"><p class="eyebrow">Your page</p><h2>folio.local/{{ user['username'] }}</h2><p>{{ user['headline'] or 'Add a short headline so visitors know what you do.' }}</p><div class="actions"><a class="button secondary small" href="{{ url_for('profile', username=user['username']) }}">Preview</a><a class="text-link" href="{{ url_for('profile_settings') }}">Edit details</a></div></article>
+    {% if completion_percent < 100 %}<article class="card tip-card"><span class="tip-label">Tip</span><h3>Complete your profile</h3><p>Profiles with a headline, location and selected work are easier to understand at a glance.</p><a class="text-link" href="{{ url_for('profile_settings') }}">Finish setup →</a></article>{% endif %}
+  </aside>
+</div>
+{% endblock %}

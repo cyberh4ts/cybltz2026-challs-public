@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} - ByteExpress{% endblock %}
+{% block content %}
+<section class="panel narrow centered">
+  <p class="eyebrow">Delivery exception</p>
+  <h1>{{ status }} {{ title }}</h1>
+  <p>{{ message }}</p>
+</section>
+{% endblock %}

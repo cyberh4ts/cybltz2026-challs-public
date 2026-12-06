@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<meta name="color-scheme" content="dark" />
+		<title>monitor.log</title>
+		<style>
+			html {
+				background: #0c0c0c;
+				color: #cccccc;
+			}
+			body {
+				margin: 0;
+				padding: 16px 20px;
+			}
+			pre {
+				margin: 0;
+				font:
+					14px/1.45 ui-monospace,
+					"DejaVu Sans Mono",
+					Menlo,
+					Consolas,
+					monospace;
+				font-variant-ligatures: none;
+				white-space: pre-wrap;
+				word-break: break-all;
+			}
+			.dim {
+				color: #767676;
+			}
+			.i {
+				color: #16c60c;
+			}
+			.w {
+				color: #f9f1a5;
+			}
+		</style>
+	</head>
+	<body>
+		<pre>
+<span class="dim">--- Terminal on /dev/ttyACM0 | 115200 8-N-1
+--- Available filters and text transformations: colorize, debug, default, direct, esp32_exception_decoder, hexlify, log2file, nocontrol, printable, send_on_enter, time
+--- More details at https://bit.ly/pio-monitor-filters
+--- Quit: Ctrl+C | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H</span>
+ESP-ROM:esp32c3-api1-20210207
+Build:Feb  7 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4004c622
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fcd5820,len:0x110c
+load:0x403cbf10,len:0xb54
+load:0x403ce710,len:0x2f9c
+entry 0x403cbf10
+<span class="i">I (310) app: fw 0.3.1 (debug build, Nov 18 2026 19:43:05)</span>
+<span class="i">I (310) app: chip ESP32-C3 rev v0.4, 4 MB flash, 160 MHz</span>
+D (310) app: heap free 248704, min 243500
+<span class="i">I (310) app: device name "dbg-test"</span>
+<span class="i">I (625) app: oled 72x40 at 0x3c</span>
+<span class="i">I (665) ble: nimble host up, addr 10:00:3b:ce:97:f2 (public)</span>
+D (665) ble: tx power 20 dBm, max conns 3
+D (666) ble: adv data (31 bytes): 02 01 06 11 07 a2 e9 f7 23 c3 5f 18 97 80 45 e9 df b6 f1 bf d1 09 09 64 62 67 2d 74 65 73 74
+D (668) ble: gatt svc d1bff1b6-dfe9-4580-9718-5fc323f7e9a2 handle 0x000e
+D (668) ble: gatt chr d74dff66-49eb-441d-acd6-f81d79ce4fc2 handle 0x0010 props rd|wr
+<span class="i">I (668) ble: adv start, svc d1bff1b6-dfe9-4580-9718-5fc323f7e9a2</span>
+<span class="i">I (48211) ble: conn 1 peer 5d:2a:91:e0:3c:77 (random)</span>
+D (48212) ble: conn 1 itvl 48.75 ms latency 0 timeout 5000 ms
+D (48214) ble: conns 1/3, adv on
+D (48633) ble: conn 1 mtu 256
+D (48950) ble: conn 1 params itvl 30.00 ms latency 0 timeout 5000 ms
+<span class="i">I (50877) ble: rd 0x0010 -&gt; "what's my name?"</span>
+D (57101) ble: wr 0x0010 len 4: 74 65 73 74
+<span class="i">I (57102) ble: wr 0x0010 &lt;- "test"</span>
+<span class="i">I (57890) ble: rd 0x0010 -&gt; "that's not my name."</span>
+D (60032) app: heap free 186612, min 186284, conns 1
+<span class="i">I (63419) ble: disconnect conn 1 reason 0x13 after 15s</span>
+<span class="i">I (97530) ble: conn 1 peer 6b:f4:0e:18:a9:d2 (random)</span>
+D (97531) ble: conn 1 itvl 30.00 ms latency 0 timeout 720 ms
+D (97533) ble: conns 1/3, adv on
+D (97802) ble: conn 1 mtu 185
+<span class="i">I (99144) ble: rd 0x0010 -&gt; "what's my name?"</span>
+D (120034) app: heap free 186612, min 186284, conns 1
+<span class="w">W (129412) ble: conn 1 idle, disconnecting</span>
+<span class="i">I (129460) ble: disconnect conn 1 reason 0x16 after 31s</span>
+D (180036) app: heap free 186612, min 186284, conns 0
+D (240038) app: heap free 186612, min 186284, conns 0
+</pre
+		>
+	</body>
+</html>

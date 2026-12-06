@@ -1,0 +1,51 @@
+{% extends "base.html" %} {% block head %}
+<script src="{{ url_for('static', filename='vendor/aes-js.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='vendor/sha256.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='auth.js') }}" defer></script>
+{% endblock head %} {% block title %}Attest node | Tessera{% endblock title %}
+{% block content %}
+<div
+  class="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm items-center px-6 py-10"
+>
+  <form id="login-form" class="card w-full">
+    <header>
+      <h2>Attest node</h2>
+      <p>Prove possession of this node's enrolment secret to the controller.</p>
+    </header>
+    <section class="grid gap-4">
+      <div class="field">
+        <label class="label" for="username">Node ID</label>
+        <input
+          class="input"
+          type="text"
+          id="username"
+          name="username"
+          placeholder="edge-sg-01"
+          autocomplete="off"
+          required
+        />
+      </div>
+      <div class="field">
+        <label class="label" for="password">Enrolment secret</label>
+        <input
+          class="input"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
+          required
+        />
+      </div>
+    </section>
+    <footer class="flex-col items-stretch gap-3">
+      <button type="submit" class="btn w-full">Start handshake</button>
+      <p class="text-sm text-muted-foreground">
+        Node not enrolled yet?
+        <a href="{{ url_for('register') }}" class="underline underline-offset-4"
+          >Enrol a device</a
+        >.
+      </p>
+    </footer>
+  </form>
+</div>
+{% endblock content %}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whack-a-Mole</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mole" viewBox="0 0 120 90">
+      <g class="mole-body">
+        <path d="M22 90 C22 40 38 18 60 18 C82 18 98 40 98 90 Z" fill="var(--mole)"/>
+        <ellipse cx="60" cy="58" rx="20" ry="16" fill="var(--mole-belly)"/>
+        <g class="mole-eyes">
+          <circle cx="49" cy="40" r="3.4" fill="var(--ink)"/>
+          <circle cx="71" cy="40" r="3.4" fill="var(--ink)"/>
+        </g>
+        <ellipse cx="60" cy="49" rx="6.5" ry="5" fill="var(--nose)"/>
+        <path d="M30 70 q-8 2 -10 10 M90 70 q8 2 10 10" stroke="var(--mole-belly)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <button id="sound" class="sound" type="button" aria-label="Sound effects" aria-pressed="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/>
+      <path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>
+      <path class="slash" d="M16 9l5 6M21 9l-5 6"/>
+    </svg>
+  </button>
+
+  <main id="app">
+    <section id="intro" class="screen">
+      <div class="burrow" aria-hidden="true">
+        <svg class="mole" aria-hidden="true"><use href="#mole"/></svg>
+        <div class="hole"></div>
+      </div>
+      <h1>Whack-a-Mole</h1>
+      <p class="lede">Something has been erased from each photo using an AI eraser. Your job is to figure out where it used to be.</p>
+      <ul class="rules">
+        <li>Most photos are divided into a grid. The later photos have more squares, so they will be a little harder. Some photos will not have a grid at all. For those, tap the exact spot where you think the edit was made.</li>
+        <li>Choose the square that contains most of the edited area. You can change your answer before locking it in.</li>
+        <li>Some photos may not have been edited at all. If you think nothing was erased, you can say so.</li>
+        <li>There are no hints during the challenge. At the end you will find out whether you whacked enough moles. Your score is only shown if you pass.</li>
+      </ul>
+      <button id="start" class="btn" type="button">Start whacking</button>
+    </section>
+
+    <section id="round" class="screen" hidden>
+      <header class="bar">
+        <span class="brand">Whack-a-Mole</span>
+        <span class="progress" aria-live="polite">
+          <span id="round-label"></span>
+          <span class="dots" id="dots" aria-hidden="true"></span>
+        </span>
+      </header>
+      <div class="stage">
+        <div class="frame" id="frame">
+          <img id="photo" alt="" draggable="false">
+          <!-- biome-ignore lint/a11y/useSemanticElements: Keep the named group for generated photo-selection controls without treating them as form fields. -->
+          <div class="grid" id="grid" role="group" aria-label="Photo grid"></div>
+        </div>
+      </div>
+      <footer class="actions">
+        <p class="hint" id="hint">Tap the square where something vanished.</p>
+        <div class="buttons">
+          <button id="none" class="btn btn-quiet" type="button" aria-pressed="false">Nothing erased</button>
+          <button id="lock" class="btn" type="button" disabled>Lock it in</button>
+        </div>
+      </footer>
+    </section>
+
+    <section id="result" class="screen" hidden>
+      <div class="burrow" aria-hidden="true">
+        <svg class="mole" aria-hidden="true"><use href="#mole"/></svg>
+        <div class="hole"></div>
+      </div>
+      <p class="score" id="score-line" aria-live="polite"><span id="score">0</span><span class="of"> / <span id="total"></span></span></p>
+      <p class="verdict" id="verdict"></p>
+      <div class="flag" id="flag" hidden>
+        <p>You earned the flag</p>
+        <code id="flag-text"></code>
+        <button id="copy" class="btn btn-quiet" type="button">Copy flag</button>
+      </div>
+      <p class="need" id="need" hidden></p>
+      <p class="error" id="error" hidden>Couldn't reach the server. Check your connection, then try again.</p>
+      <button id="again" class="btn" type="button">Play again</button>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

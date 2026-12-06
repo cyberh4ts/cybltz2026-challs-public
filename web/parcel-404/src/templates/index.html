@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}ByteExpress{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Dispatch-aware parcel tracking</p>
+    <h1>ByteExpress</h1>
+    <p class="lead">Parcel delivery, tracked every step of the way with live route visibility across the ByteExpress network.</p>
+    <form class="hero-track" action="{{ url_for('track') }}" method="get">
+      <label for="tracking">Tracking number</label>
+      <div class="form-row">
+        <input id="tracking" name="id" placeholder="CYB-392" autocomplete="off">
+        <button type="submit">Track</button>
+      </div>
+    </form>
+    <p class="muted">Examples: CYB-392, CYB-418, CYB-502</p>
+  </div>
+  <div class="route-map" aria-hidden="true">
+    <div class="route-line"></div>
+    <div class="route-node one"></div>
+    <div class="route-node two"></div>
+    <div class="parcel-visual">
+      <div class="parcel-visual-header">
+        <strong>CYB-392</strong>
+        <span class="badge">sorting</span>
+      </div>
+      <div class="parcel-visual-body">
+        <span class="scan-line accent"></span>
+        <span class="scan-line"></span>
+        <span class="scan-line short"></span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="quick-grid quick-grid-two" aria-label="ByteExpress tools">
+  <article class="quick-card">
+    <strong>Track</strong>
+    <p>Look up parcel movement and public handling history.</p>
+  </article>
+  <article class="quick-card">
+    <strong>FAQ</strong>
+    <p>Review how exception handling moves through dispatch.</p>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

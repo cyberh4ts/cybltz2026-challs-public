@@ -1,0 +1,153 @@
+services:
+  web:
+    build:
+      context: ./src/web
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22012:8080"
+    environment:
+      INTERNAL_API_URL: http://api:9000
+      INTERNAL_SELF_URL: http://web:8080
+      MANIFEST_SIGNING_KEY: "pa-manifest-signing-7f3c1a9e2b6d4058"
+      RELEASE_RECORD: "BR42-A13428DC7E9AAD8EFBFAB5D1"
+      UPLOAD_ROOT: /var/lib/port-authority/uploads
+      PORT: "8080"
+    depends_on:
+      - api
+    networks:
+      - public
+      - internal
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /var/lib/port-authority/uploads:rw,noexec,nosuid,size=64m,uid=10001,gid=10001,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: ./src/api
+    environment:
+      JOB_ROOT: /var/lib/port-authority/jobs
+      MANIFEST_SIGNING_KEY: "pa-manifest-signing-7f3c1a9e2b6d4058"
+      PORT: "9000"
+    expose:
+      - "9000"
+    networks:
+      - internal
+    volumes:
+      - job-data:/var/lib/port-authority/jobs
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 1024
+        hard: 1024
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2).read()
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    build:
+      context: ./src/worker
+    environment:
+      JOB_ROOT: /var/lib/port-authority/jobs
+      FLAG: "CYBLTZ2026{7h3_r3nD3r3r_7ru573d_7h3_pr0f1l3}"
+    depends_on:
+      - api
+    networks:
+      - internal
+    volumes:
+      - job-data:/var/lib/port-authority/jobs
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /run/secrets:rw,noexec,nosuid,size=2m,uid=10001,gid=10001,mode=0700
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 192
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 1024
+        hard: 1024
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - from pathlib import Path; raise SystemExit(0 if b'worker.py' in Path('/proc/1/cmdline').read_bytes() else 1)
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+networks:
+  public: null
+  internal:
+    internal: true
+
+volumes:
+  job-data: null

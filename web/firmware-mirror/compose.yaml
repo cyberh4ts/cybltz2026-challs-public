@@ -1,0 +1,47 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22022:8080"
+    environment:
+      FLAG: "CYBLTZ2026{j4iLbr34k1ng_mY_r0ut3r}"
+      # Per-connection speed, concurrent downloads over 1 MiB, concurrent
+      # downloads up to 1 MiB, and the cut-off for one response. Worst-case
+      # egress is the speed times the two concurrency limits added together.
+      RATE_BYTES_PER_SEC: "${RATE_BYTES_PER_SEC:-524288}"
+      MAX_ACTIVE_REQUESTS: "${MAX_ACTIVE_REQUESTS:-48}"
+      MAX_SMALL_REQUESTS: "${MAX_SMALL_REQUESTS:-64}"
+      MAX_RESPONSE_SECONDS: "${MAX_RESPONSE_SECONDS:-120}"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/pub/firmware/', timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

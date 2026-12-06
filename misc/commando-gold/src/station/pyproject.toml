@@ -1,0 +1,17 @@
+[project]
+name = "commando-gold-station"
+version = "0.1.0"
+description = "Push-up station kiosk for the Commando Gold challenge"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "aiohttp>=3.10",
+    "mediapipe==0.10.35",  # the version tested on Windows and Linux
+    "numpy",
+    "opencv-contrib-python",  # imported as cv2; the build mediapipe already needs
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false

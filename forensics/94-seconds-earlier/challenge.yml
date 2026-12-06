@@ -1,0 +1,28 @@
+name: 94 Seconds Earlier
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: |-
+  The lobby controller and security desk logged the same 94-second outage with disagreeing clocks.
+  Reconcile the incident and submit its incident reference as `CYBLTZ2026{<incident_ref>}`.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - type: static
+    content: "CYBLTZ2026{d47e29ac836f10b2}"
+    data: case_insensitive
+files:
+  - distrib/incident_report.jpg
+  - distrib/lobby_events.sqlite
+  - distrib/sensor_window.csv
+hints:
+  - content: "Convert the controller lux-loss timestamp to desk time before filtering SQLite incidents by zone, start and duration."
+    cost: 10
+  - content: "The controller is ahead of the desk, so subtract the full millisecond offset. Several incidents sit within seconds of the right one, each with its own reference."
+    cost: 20
+version: "0.3"

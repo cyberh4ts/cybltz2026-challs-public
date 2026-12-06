@@ -1,0 +1,9 @@
+<aside class="settings-nav card">
+  <p class="eyebrow">Your Folio</p>
+  <a class="{% if request.endpoint == 'profile_settings' %}active{% endif %}" href="{{ url_for('profile_settings') }}">Profile</a>
+  <a class="{% if request.endpoint == 'project_settings' %}active{% endif %}" href="{{ url_for('project_settings') }}">Projects</a>
+  <a class="{% if request.endpoint == 'appearance_settings' %}active{% endif %}" href="{{ url_for('appearance_settings') }}">Appearance</a>
+  <a class="{% if request.endpoint == 'insights' %}active{% endif %}" href="{{ url_for('insights') }}">Insights</a>
+  <div class="settings-divider"></div>
+  <a class="{% if request.endpoint == 'account_settings' %}active{% endif %}" href="{{ url_for('account_settings') }}">Account</a>
+</aside>

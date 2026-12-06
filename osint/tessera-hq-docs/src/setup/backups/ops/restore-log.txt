@@ -1,0 +1,6 @@
+{D-17} ren: created bucket
+{D-16} ren: gave jules a read-only key for the docs worker (it only needs tessera-docs-site)
+{D-4} ren: nightly fleet export now goes to exports/fleet-nightly.csv
+{D-2} ren: dashboard ate last night's fleet export, pulled the one before out of the version history. versioning saved us!!
+{D-2} ren: dropped the seed round data room in exports/ so the GPs can grab it
+{D-0} ren: legal says the data room can't sit here. hid exports/seed-dataroom.md, will purge properly once the round closes

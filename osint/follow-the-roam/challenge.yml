@@ -1,0 +1,28 @@
+name: Follow the Roam
+author: Anonymous
+category: OSINT
+attribution: Created by Anonymous
+description: >-
+  A roamer never stays in one place for long. The value recovered in Roam Logs is
+  not the end of the trail, it is your lead.
+
+
+  Search for where that name appears online and follow the traces it leaves
+  behind. Two fragments of the final flag are hidden across different forms of
+  media. One was captured in a moment. The other was caught in motion.
+
+
+  Find both fragments and combine them to recover the final flag.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{T1GrE4l_P4qU1t0}
+hints: []
+requirements:
+  - Roam Logs
+version: "0.1"

@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <title>Send SOL</title>
+
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 440px;
+        margin: 60px auto;
+        padding: 20px;
+      }
+
+      input,
+      button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        margin: 6px 0;
+        font-size: 16px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+
+      #wallet,
+      #status {
+        overflow-wrap: anywhere;
+      }
+
+      #status {
+        margin-top: 16px;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h2>Send SOL</h2>
+
+    <button id="connect" type="button">Connect MetaMask</button>
+
+    <p id="wallet"></p>
+
+    <input id="to" placeholder="Recipient Solana address" />
+
+    <input
+      id="amount"
+      type="number"
+      step="0.000000001"
+      min="0.000000001"
+      value="0.00001"
+      placeholder="Amount in SOL"
+    />
+
+    <input id="memo" placeholder="Memo" />
+
+    <button id="send" type="button" disabled>Send SOL</button>
+
+    <div id="status"></div>
+
+    <script type="module">
+
+      import { createSolanaClient } from "https://esm.sh/@metamask/connect-solana";
+      import {
+        Connection,
+        LAMPORTS_PER_SOL,
+        PublicKey,
+        SystemProgram,
+        Transaction,
+        TransactionInstruction,
+      } from "https://esm.sh/@solana/web3.js";
+
+      // =========================================================
+      // CONFIG
+      // =========================================================
+
+      const RPC =
+        "https://shared.ap-southeast-1.getblock.io/7d32e1d7ad71415fb98a6f6aac47f6a5"; // I will be deleting this RPC after the CTF :clueless:
+
+      const MAINNET = "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp";
+
+      const MEMO_PROGRAM = new PublicKey(
+        "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      );
+
+      const MAX_MEMO_BYTES = 200;
+
+      // =========================================================
+      // SETUP
+      // =========================================================
+
+      const connection = new Connection(RPC, "confirmed");
+
+      let wallet;
+      let account;
+
+      const connectButton = document.querySelector("#connect");
+
+      const sendButton = document.querySelector("#send");
+
+      const walletText = document.querySelector("#wallet");
+
+      const status = document.querySelector("#status");
+
+      // =========================================================
+      // CONNECT WALLET
+      // =========================================================
+
+      connectButton.onclick = async () => {
+        try {
+          connectButton.disabled = true;
+
+          status.textContent = "Connecting...";
+
+          const client = await createSolanaClient({
+            dapp: {
+              name: "SOL Sender",
+              url: location.origin,
+            },
+
+            api: {
+              supportedNetworks: {
+                mainnet: RPC,
+              },
+            },
+          });
+
+          wallet = client.getWallet();
+
+          const result = await wallet.features["standard:connect"].connect();
+
+          account = result.accounts[0];
+
+          if (!account) {
+            throw new Error("No Solana account returned by MetaMask.");
+          }
+
+          walletText.textContent = `Wallet: ${account.address}`;
+
+          connectButton.textContent = "MetaMask Connected";
+
+          sendButton.disabled = false;
+
+          status.textContent = "Connected.";
+        } catch (e) {
+          console.error("Connect error:", e);
+
+          connectButton.disabled = false;
+
+          connectButton.textContent = "Connect MetaMask";
+
+          status.textContent = `Connect failed:\n${e?.message || String(e)}`;
+        }
+      };
+
+      // =========================================================
+      // SEND
+      // =========================================================
+
+      sendButton.onclick = async () => {
+        try {
+          status.textContent = "";
+
+          sendButton.disabled = true;
+
+          if (!account) {
+            throw new Error("Connect MetaMask first.");
+          }
+
+          // -----------------------------------------------------
+          // INPUT
+          // -----------------------------------------------------
+
+          const recipientText = document.querySelector("#to").value.trim();
+
+          const amountText = document.querySelector("#amount").value;
+
+          const memo = document.querySelector("#memo").value;
+
+          if (!recipientText) {
+            throw new Error("Enter a recipient address.");
+          }
+
+          let recipient;
+
+          try {
+            recipient = new PublicKey(recipientText);
+          } catch {
+            throw new Error("Invalid recipient address.");
+          }
+
+          const sender = new PublicKey(account.address);
+
+          const amount = Number(amountText);
+
+          if (!Number.isFinite(amount) || amount <= 0) {
+            throw new Error("Enter a valid SOL amount.");
+          }
+
+          const lamports = Math.round(amount * LAMPORTS_PER_SOL);
+
+          if (!Number.isSafeInteger(lamports) || lamports <= 0) {
+            throw new Error("Invalid SOL amount.");
+          }
+
+          // -----------------------------------------------------
+          // MEMO
+          // -----------------------------------------------------
+
+          const memoBytes = new TextEncoder().encode(memo);
+
+          console.log("Memo:", memo);
+
+          console.log("Memo byte length:", memoBytes.length);
+
+          console.log("Memo bytes:", [...memoBytes]);
+
+          if (memoBytes.length > MAX_MEMO_BYTES) {
+            throw new Error(
+              `Memo must be ${MAX_MEMO_BYTES} UTF-8 bytes or less.`,
+            );
+          }
+
+          // -----------------------------------------------------
+          // CHECK RECIPIENT
+          // -----------------------------------------------------
+
+          status.textContent = "Checking recipient...";
+
+          const recipientInfo = await connection.getAccountInfo(
+            recipient,
+            "confirmed",
+          );
+
+          console.log("Recipient account:", recipientInfo);
+
+          if (!recipientInfo) {
+            const minimumRent =
+              await connection.getMinimumBalanceForRentExemption(0);
+
+            console.log("New account minimum rent:", minimumRent, "lamports");
+
+            if (lamports < minimumRent) {
+              const minimumSol = minimumRent / LAMPORTS_PER_SOL;
+
+              throw new Error(
+                `Recipient is a new/empty account.\n\nMinimum transfer required: ${minimumSol} SOL\n\nYour amount: ${amount} SOL`,
+              );
+            }
+          }
+
+          // -----------------------------------------------------
+          // BUILD TRANSACTION
+          // -----------------------------------------------------
+
+          const tx = new Transaction();
+
+          tx.add(
+            SystemProgram.transfer({
+              fromPubkey: sender,
+
+              toPubkey: recipient,
+
+              lamports: lamports,
+            }),
+          );
+
+          if (memoBytes.length > 0) {
+            tx.add(
+              new TransactionInstruction({
+                keys: [],
+
+                programId: MEMO_PROGRAM,
+
+                data: memoBytes,
+              }),
+            );
+          }
+
+          // -----------------------------------------------------
+          // BLOCKHASH
+          // -----------------------------------------------------
+
+          status.textContent = "Getting recent blockhash...";
+
+          const { blockhash, lastValidBlockHeight } =
+            await connection.getLatestBlockhash("confirmed");
+
+          tx.recentBlockhash = blockhash;
+
+          tx.feePayer = sender;
+
+          console.log("Transaction:", tx);
+
+          // -----------------------------------------------------
+          // SIMULATION
+          // -----------------------------------------------------
+
+          status.textContent = "Simulating transaction...";
+
+          const simulation = await connection.simulateTransaction(tx);
+
+          console.log("Simulation result:", simulation);
+
+          console.log("Simulation logs:", simulation.value.logs);
+
+          if (simulation.value.err) {
+            throw new Error(
+              "Simulation failed:\n" +
+                JSON.stringify(simulation.value.err) +
+                "\n\nLogs:\n" +
+                (simulation.value.logs?.join("\n") || "No logs"),
+            );
+          }
+
+          // -----------------------------------------------------
+          // SIGN + SEND
+          // -----------------------------------------------------
+
+          status.textContent =
+            "Simulation succeeded.\n" + "Confirm transaction in MetaMask...";
+
+          const result = await wallet.features[
+            "solana:signAndSendTransaction"
+          ].signAndSendTransaction({
+            account,
+
+            transaction: tx.serialize({
+              requireAllSignatures: false,
+
+              verifySignatures: false,
+            }),
+
+            chain: MAINNET,
+          });
+
+          console.log("MetaMask result:", result);
+
+          if (!result?.[0]?.signature) {
+            throw new Error("MetaMask did not return a transaction signature.");
+          }
+
+          // -----------------------------------------------------
+          // SIGNATURE
+          // -----------------------------------------------------
+
+          const signatureBytes = result[0].signature;
+
+          const signature =
+            typeof signatureBytes === "string"
+              ? signatureBytes
+              : base58(signatureBytes);
+
+          console.log("Transaction signature:", signature);
+
+          // -----------------------------------------------------
+          // CONFIRM
+          // -----------------------------------------------------
+
+          status.textContent =
+            "Transaction sent.\n" + "Waiting for confirmation...";
+
+          const confirmation = await connection.confirmTransaction(
+            {
+              signature,
+              blockhash,
+              lastValidBlockHeight,
+            },
+            "confirmed",
+          );
+
+          console.log("Confirmation:", confirmation);
+
+          if (confirmation.value.err) {
+            throw new Error(
+              "Transaction was submitted but failed:\n" +
+                JSON.stringify(confirmation.value.err),
+            );
+          }
+
+          // -----------------------------------------------------
+          // SUCCESS
+          // -----------------------------------------------------
+
+          status.innerHTML =
+            "Sent successfully.<br><br>" +
+            "Amount: " +
+            amount +
+            " SOL<br>" +
+            (memo ? `Memo: ${escapeHtml(memo)}<br><br>` : "<br>") +
+            "<a " +
+            'href="https://solscan.io/tx/' +
+            encodeURIComponent(signature) +
+            '" ' +
+            'target="_blank" ' +
+            'rel="noopener noreferrer">' +
+            "View transaction on Solscan" +
+            "</a>";
+        } catch (e) {
+          console.error("Transaction error:", e);
+
+          status.textContent = `Error:\n${e?.message || String(e)}`;
+        } finally {
+          if (account) {
+            sendButton.disabled = false;
+          }
+        }
+      };
+
+      // =========================================================
+      // BASE58 ENCODER
+      // =========================================================
+
+      function base58(bytes) {
+        const alphabet =
+          "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+        if (!bytes.length) {
+          return "";
+        }
+
+        const digits = [0];
+
+        for (const byte of bytes) {
+          let carry = byte;
+
+          for (let i = 0; i < digits.length; i++) {
+            carry += digits[i] << 8;
+
+            digits[i] = carry % 58;
+
+            carry = Math.floor(carry / 58);
+          }
+
+          while (carry) {
+            digits.push(carry % 58);
+
+            carry = Math.floor(carry / 58);
+          }
+        }
+
+        let output = "";
+
+        for (let i = 0; i < bytes.length - 1 && bytes[i] === 0; i++) {
+          output += "1";
+        }
+
+        for (let i = digits.length - 1; i >= 0; i--) {
+          output += alphabet[digits[i]];
+        }
+
+        return output;
+      }
+
+      // =========================================================
+      // SAFE HTML OUTPUT
+      // =========================================================
+
+      function escapeHtml(text) {
+        return text
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+    </script>
+  </body>
+</html>

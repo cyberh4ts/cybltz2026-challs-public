@@ -1,0 +1,78 @@
+{% extends "base.html" %} {% block content %}
+<div class="mx-auto max-w-6xl px-6">
+  <section
+    class="mx-auto flex max-w-3xl flex-col items-center gap-5 py-20 text-center"
+  >
+    <span class="badge" data-variant="secondary"
+      >Zero-trust identity for the agentic era</span
+    >
+    <h1 class="text-4xl font-semibold tracking-tight text-balance md:text-5xl">
+      Every node proves who it is &mdash; without ever sending a secret.
+    </h1>
+    <p class="max-w-2xl text-lg text-muted-foreground text-pretty">
+      Tessera enrols your edge devices and lets each one attest to the controller
+      with a challenge&ndash;response handshake. Military-grade AES, zero
+      passwords on the wire.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="{{ url_for('register') }}" class="btn">Enrol a device</a>
+      <a href="{{ url_for('login') }}" class="btn" data-variant="outline"
+        >Attest a node</a
+      >
+    </div>
+  </section>
+
+  <section class="grid gap-4 pb-8 md:grid-cols-3">
+    <div class="card">
+      <header>
+        <h3>Mutual attestation</h3>
+        <p>
+          Nodes and controller each prove knowledge of the shared enrolment
+          secret over a fresh per-session key. Replay windows close on every
+          handshake.
+        </p>
+      </header>
+    </div>
+    <div class="card">
+      <header>
+        <h3>Hardened transport</h3>
+        <p>
+          Console traffic is sealed with session tokens signed using
+          HMAC-SHA256. Cookies ship <code>HttpOnly</code>, <code>Secure</code>
+          and <code>SameSite=Strict</code>.
+        </p>
+      </header>
+    </div>
+    <div class="card">
+      <header>
+        <h3>Zero-touch rotation</h3>
+        <p>
+          Enrolment secrets rotate every 24 hours through a deterministic KDF
+          chain. Stale keys are zeroed from memory the moment they expire.
+        </p>
+      </header>
+    </div>
+  </section>
+
+  <section class="grid gap-4 pb-24 sm:grid-cols-3">
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-3xl font-semibold tracking-tight">12k+</h3>
+        <p>edge nodes attested daily</p>
+      </header>
+    </div>
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-3xl font-semibold tracking-tight">1&ndash;RTT</h3>
+        <p>handshake, no password on the wire</p>
+      </header>
+    </div>
+    <div class="card" data-size="sm">
+      <header>
+        <h3 class="text-3xl font-semibold tracking-tight">99.99%</h3>
+        <p>controller availability</p>
+      </header>
+    </div>
+  </section>
+</div>
+{% endblock content %}

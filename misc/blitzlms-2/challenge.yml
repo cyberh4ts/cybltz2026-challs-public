@@ -1,0 +1,22 @@
+name: blitzLMS 2
+author: cane
+category: Misc
+attribution: Created by @cane
+description: |-
+  You have a foothold on the blitzLMS box as `blitz`. IT left a backup lying around that they really should have deleted. Finish the job and become root.
+
+  This uses your team's blitzLMS instance, started with the button on the blitzLMS challenge. The instance details there also show its SSH port.
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{4_t0ugh_nut_t0_bkcr4ck}
+tags:
+  - medium
+requirements:
+  - blitzLMS
+version: "0.1"

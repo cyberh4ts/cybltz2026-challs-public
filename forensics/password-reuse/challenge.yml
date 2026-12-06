@@ -1,0 +1,29 @@
+name: password-reuse
+author: cane
+category: Forensics
+attribution: Created by @cane
+description: |-
+  i've never reused a password in my life bro.
+
+  This challenge involves password brute-force that is designed to complete in under a minute.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+state: visible
+flags:
+  - CYBLTZ2026{wow_why_are_th3r3_s0_many_encrypt10n_l4yerz}
+files:
+  - distrib/chal.E01
+hints:
+  - content: |-
+      The first step is to crack the blitz account's NTLM hash, and then use that to recover DPAPI masterkeys. I used Pypykatz.
+    cost: 100
+  - content: |-
+      This step is so fucking annoying, sorry. A helpful search term to use is "xT5rZW5qVVbrvpuA" (the static entropy key), any blog post talking about App-Bound Encryption will mention it.
+    cost: 145
+tags:
+  - hard
+version: "0.1"

@@ -1,0 +1,63 @@
+# Named volumes preserve accounts, integration secrets, and JWT/session keys
+# across restarts and rebuilds. RESET_ON_BOOT=1 wipes that state; do not
+# enable it in production.
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22005:5000"
+    environment:
+      FLAG: "CYBLTZ2026{k3y_C0Nfus1onn}"
+      RESET_ON_BOOT: ${RESET_ON_BOOT:-0}
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-4}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-8}
+    volumes:
+      - parcel_data:/app/data
+      - parcel_auth:/app/keys/authentication
+      - parcel_integrations:/app/keys/integrations
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    # entrypoint.sh runs as root to prepare the volumes, then drops to ctf.
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 1g
+    memswap_limit: 1g
+    cpus: 2.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  parcel_data:
+  parcel_auth:
+  parcel_integrations:

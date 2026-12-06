@@ -1,0 +1,5 @@
+# Foundry build output and Soldeer dependencies (restore with `forge soldeer install`)
+src/out/
+src/cache/
+src/broadcast/
+src/dependencies/

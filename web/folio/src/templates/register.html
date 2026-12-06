@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Create your Folio{% endblock %}
+{% block content %}
+<section class="auth-shell"><div class="auth-copy"><p class="eyebrow">Start publishing</p><h1>Make a simple home for your work.</h1><p>Create your account first. You can add profile details, selected projects and branding afterwards.</p><ul class="check-list"><li>Clean public creator profile</li><li>Up to six selected projects</li><li>Flexible profile branding</li><li>Tagged campaign insights</li></ul></div><article class="card auth-card"><h2>Create account</h2><form method="post"><label>Username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required><small>This becomes your public handle.</small></label><label>Password<input type="password" name="password" minlength="6" autocomplete="new-password" required></label><button type="submit">Create account</button></form><p class="auth-switch">Already have a Folio? <a href="{{ url_for('login') }}">Log in</a></p></article></section>
+{% endblock %}

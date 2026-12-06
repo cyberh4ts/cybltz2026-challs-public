@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>TFaaS</title>
+</head>
+<body>
+
+  <main>
+  <form action="/load" method="get">
+      <input type="text" id="cmd" name="cmd" placeholder="command">
+      <div style="flex-grow: 1; color: white;">-</div>
+      <input type="submit" value="run!">
+  </form>
+  {% if output is not none %}
+  <pre style="background-color: white; color: black; padding: 20px; margin-top: 20px; white-space: pre-wrap;">{{ output }}</pre>
+  {% endif %}
+  <div style="margin-block: 50px; text-align: center;"><h1>y-combinator '27 (5mil seed round)</h1></div>
+  </main>
+</body>
+
+<style>
+  body { color: white; background-image: url("static/background.gif")}
+  main { width: 50% ; margin: auto ; margin-top: 50px; font-family: "Schibsted Grotesk";}
+  h1 { transform: scaleY(2);}
+  form { display: flex ; border: 1px solid black; padding: 20px; background-color: white; color: black}
+</style>
+
+</html>

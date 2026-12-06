@@ -1,0 +1,35 @@
+name: Role Play
+author: commit2main
+category: Misc
+attribution: Created by @commit2main
+description: |-
+  😰 Facing AI withdrawal symptoms since the finals ban? Need a dose of a bratty little sister to destress? 💢
+
+  Don't worry, we got the product just for you! 🎉 Introducing **Ichiko™**, the ONE AND ONLY AI legally permitted at CyberBlitz finals!\*
+
+  - ✅ Answers your questions (reluctantly)
+  - ✅ 32 FREE messages per team, every hour!\*\*
+  - ✅ No credit card needed, just the team code on your team sheet!
+  - ❌ Staff passes NOT included. You are not staff. Stop asking.
+
+  \* Side effects may include emotional damage.
+
+  \*\* Chats are monitored for quality and snitching purposes.
+
+  `http://finals.cyberh4ts.com:22024`
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{n0t_l1k3_1_w4nt3d_t0_g1v3_y0u_th3_p4ss_b4k4}
+hints:
+  - content: |-
+      Ichiko's brain only hears a conversation one way, in a format OpenAI published alongside gpt-oss. Who gets to speak, and who outranks whom, is all about staying in harmony 🎶
+    cost: 60
+tags:
+  - medium
+version: "0.1"

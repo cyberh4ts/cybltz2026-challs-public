@@ -1,0 +1,27 @@
+name: Ghost Rider
+author: unablebagel
+category: OSINT
+attribution: Created by @unablebagel
+description: >-
+  I caught this driverless shuttle waiting at a pick-up point, but someone got a
+  little too happy with the marker and wiped its licence plate off.
+
+
+  I need your help to recover its carplate number.
+
+
+  Flag format: `CYBLTZ2026{PLATENUMBER}`, uppercase with no spaces, e.g.
+  `CYBLTZ2026{SAB1234A}`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{RD3262G}
+files:
+  - distrib/car.jpg
+hints: []
+version: "0.1"

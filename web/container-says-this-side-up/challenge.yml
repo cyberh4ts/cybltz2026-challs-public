@@ -1,0 +1,27 @@
+name: Container Says This Side Up
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: >-
+  A public manifest preview omits a sealed field. Release the container to recover its record.
+
+
+  `http://45.77.247.35:22010`
+
+
+  `http://5.223.64.53:22010`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{534L3d_f13ld5_571ll_5h1p}
+files:
+  - distrib/sample_manifest.json
+hints:
+  - content: "The manifest has more than one representation. Ask for `Accept: application/json` and compare it with the HTML card."
+    cost: 10
+version: "0.1"

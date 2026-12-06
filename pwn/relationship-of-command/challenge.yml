@@ -1,0 +1,29 @@
+name: relationship-of-command
+author: cane
+category: Pwn
+attribution: Created by @cane
+description: |-
+  sacrifice on railroad tracks // freight train coming
+
+  `nc finals.cyberh4ts.com 22027`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+state: visible
+flags:
+  - CYBLTZ2026{e3240fd0d1af6fbb090d6f126db790cb}
+files:
+  - distrib/main
+  - distrib/main.c
+  - distrib/libc.so.6
+  - distrib/ld-linux-x86-64.so.2
+hints:
+  - content: |-
+      and gojo satoru said: are you the top chunk because you overlap with my allocations? or are you overlapping with my allocations because you are the top chunk? the top chunk said: nah, id win.
+    cost: 100
+tags:
+  - hard
+version: "0.1"

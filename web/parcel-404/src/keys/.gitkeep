@@ -1,0 +1,5 @@
+This directory holds the legitimate Session_Token signing key(s) baked
+into the image (e.g. authentication/v1/customer.key). At build time the
+Dockerfile chmods this directory (and its files) read-only so the running
+application process can never write here. The integrations/ subdirectory
+is the sole runtime-writable exception.

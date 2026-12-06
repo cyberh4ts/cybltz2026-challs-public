@@ -1,0 +1,25 @@
+name: One More Commit Before Kopitiam
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: >-
+  An incident note vanished with its Git branch. A build receipt still points to something the visible
+  history cannot reach.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{r3fL0g_b3f0r3_br34kf457}
+files:
+  - distrib/build_receipt.txt
+  - distrib/kopitiam.bundle
+hints:
+  - content: "Unbundle the Git evidence into a scratch repository and inspect the object ID printed on the build receipt."
+    cost: 10
+  - content: "Use `git fsck --no-reflogs --unreachable` and `git show <id>`; an object need not have a surviving branch name."
+    cost: 20
+version: "0.1"

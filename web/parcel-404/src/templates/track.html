@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Track - ByteExpress{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Track Parcel</h1>
+  <form class="inline-form" method="get">
+    <label for="tracking">Tracking number</label>
+    <div class="form-row">
+      <input id="tracking" name="id" value="{{ tracking }}" placeholder="CYB-392" autocomplete="off">
+      <button type="submit">Track</button>
+    </div>
+  </form>
+  {% if parcel %}
+    <div class="result">
+      <div class="result-summary">
+        <h2>{{ parcel.tracking }}</h2>
+        <span class="badge">{{ parcel.status }}</span>
+      </div>
+      <dl class="definition-grid">
+        <div><dt>Sender</dt><dd>{{ parcel.sender }}</dd></div>
+        <div><dt>Recipient</dt><dd>{{ parcel.recipient }}</dd></div>
+      </dl>
+      {% if parcel.handled_by %}
+        <h3>Handling History</h3>
+        <ol>
+          <li>Handled by: {{ parcel.handled_by }}</li>
+        </ol>
+      {% endif %}
+    </div>
+  {% elif tracking %}
+    <p class="empty">{{ message }}</p>
+  {% endif %}
+  <p class="muted">Try CYB-392 if you need a known tracking number.</p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}"></script>{% endblock %}

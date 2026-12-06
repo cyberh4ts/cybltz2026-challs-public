@@ -1,0 +1,17 @@
+// Static Worker serving the old-handle page.
+// Deploy from this folder: bunx wrangler deploy
+//
+// Uses a route, not a Custom Domain, on purpose. A Custom Domain gets its own
+// certificate, which shows up on crt.sh and gives the subdomain away. A route
+// is served under the zone's existing *.cyberh4ts.com Universal SSL wildcard.
+// The route needs a proxied DNS record for the host; `setup.py site` creates it.
+{
+	"$schema": "https://unpkg.com/wrangler/config-schema.json",
+	"name": "relay-log",
+	"compatibility_date": "2026-11-01",
+	"assets": { "directory": "./public" },
+	"routes": [
+		{ "pattern": "relay-67.cyberh4ts.com/*", "zone_name": "cyberh4ts.com" }
+	],
+	"workers_dev": false
+}

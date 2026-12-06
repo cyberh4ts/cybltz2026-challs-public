@@ -1,0 +1,7 @@
+# ByteExpress local runtime state (created when running outside the container)
+src/keys/integrations/
+src/integrations/
+src/data/flask_secret
+src/data/*.sqlite3-wal
+src/data/*.sqlite3-shm
+src/data/*.sqlite3

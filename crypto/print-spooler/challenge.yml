@@ -1,0 +1,26 @@
+name: Print Spooler
+author: commit2main
+category: Crypto
+attribution: Created by @commit2main
+description: |-
+  our local sysadmin said something about the printer needing a firmware update or something cuz of some "vulnerability"
+
+  whatever that means bro im printing whatever i want on the printer either ways
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{pr1nt3r_spYw4re}
+files:
+  - distrib/capture.pcap
+hints:
+  - content: |-
+      Who made the printer, and what did they announce in March 2022?
+    cost: 20
+tags:
+  - easy
+version: "0.1"

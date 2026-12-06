@@ -1,0 +1,29 @@
+# Reproducible training environment (not a hosted service). Use this to
+# (re)produce the LoRA adapter in src/ identically across platforms.
+#
+# Usage:
+#   docker compose -f compose.train.yaml run --rm train
+#   docker compose -f compose.train.yaml run --rm validate
+#
+# Output lands in ./train-output on the host; the Hugging Face model
+# download is cached in the hf-cache volume so repeat runs don't refetch it.
+services:
+  train:
+    build:
+      context: ./src
+      dockerfile: Dockerfile.train
+    volumes:
+      - ./train-output:/output
+      - hf-cache:/root/.cache/huggingface
+
+  validate:
+    build:
+      context: ./src
+      dockerfile: Dockerfile.train
+    entrypoint: ["python", "validate.py"]
+    volumes:
+      - ./train-output:/output
+      - hf-cache:/root/.cache/huggingface
+
+volumes:
+  hf-cache:

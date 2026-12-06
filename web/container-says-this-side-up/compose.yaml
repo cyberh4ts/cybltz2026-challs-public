@@ -1,0 +1,42 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22010:8080"
+    environment:
+      FLAG: "CYBLTZ2026{534L3d_f13ld5_571ll_5h1p}"
+      PORT: "8080"
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 2.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:8080/health').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3

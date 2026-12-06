@@ -1,0 +1,15 @@
+[profile.default]
+src = "contracts"
+libs = ["dependencies"]
+solc = "0.8.30"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+bytecode_hash = "none"
+cbor_metadata = false
+
+[dependencies]
+forge-std = "1.17.0"
+
+[soldeer]
+remappings_version = false

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profile settings — Folio{% endblock %}
+{% block content %}
+<div class="settings-layout">
+  {% include '_settings_nav.html' %}
+  <section class="card settings-card">
+    <div class="settings-header"><p class="eyebrow">Settings</p><h1>Profile details</h1><p>These details appear at the top of your public Folio.</p></div>
+    <form method="post">
+      <div class="form-row two"><label>Display name<input name="display_name" maxlength="60" value="{{ user['display_name'] }}" placeholder="Your name or studio"></label><label>Location<input name="location" maxlength="80" value="{{ user['location'] }}" placeholder="Singapore, Remote, …"></label></div>
+      <label>Headline<input name="headline" maxlength="120" value="{{ user['headline'] }}" placeholder="What do you make or work on?"><small>Keep it short—this appears prominently on your page and in Discover.</small></label>
+      <label>About<textarea name="bio" rows="7" maxlength="600" placeholder="A short introduction, what you care about, or what you're available for.">{{ user['bio'] }}</textarea></label>
+      <label>Website<input name="website" maxlength="200" value="{{ user['website'] }}" placeholder="https://your-site.example"></label>
+      <div class="settings-footer"><span class="muted">Public handle: @{{ user['username'] }}</span><button type="submit">Save profile</button></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

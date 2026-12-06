@@ -1,0 +1,38 @@
+name: The Rain Has a Public Key
+author: Anonymous
+category: Crypto
+attribution: Created by Anonymous
+description: |-
+  A weather station's dry-sensor fault may have changed more than its rainfall reports. Keep the
+  public receipts from Same Kopi, Different Cup to open the seal.
+
+  The station's signing and sealing scheme:
+
+  ```text
+  Signature: R = g^k mod p; s = (k + e*x) mod q.
+  Challenge bytes = UTF-8(message) || ASCII('|') || ASCII(decimal(R), no leading zeroes).
+  e = int.from_bytes(SHA256(challenge bytes).digest(), 'big') mod q; no newline is hashed.
+  Dry-sensor fault: k2-k1 = (rainfall2-rainfall1)*65537 mod q.
+  Legacy binding = first 16 bytes of the XOR keystream recovered from the known receipt in Same Kopi, Different Cup.
+  Receipt key = SHA256(ASCII(decimal(x)) || legacy binding).digest() (raw 32 bytes).
+  The sealed field is base64 of the flag bytes XORed with the repeating receipt key.
+  ```
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{dry_53n50R_w37_51gn47ur3}
+files:
+  - distrib/rain_reports.json
+hints:
+  - content: "Recompute each report's challenge hash `e` from the exact message bytes and decimal `R`; both reports share the same private key `x`."
+    cost: 10
+  - content: "Subtract the related signature equations, verify the recovered key against the public key, then bring forward Part 1's raw binding bytes."
+    cost: 20
+requirements:
+  - Same Kopi, Different Cup
+version: "0.2"

@@ -1,0 +1,24 @@
+name: Save Scum
+author: commit2main
+category: Crypto
+attribution: Created by @commit2main
+description: |-
+  i know u guys will probably be a little stressed and frustrated now that u cant use ur favorite AIs to solve the challenges, so i made this little game for u guys, enjoy!!
+
+  `http://finals.cyberh4ts.com:22023`
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{ch34t_eng1ne_j4ckp0t}
+hints:
+  - content: |-
+      How many bytes of keystream do you actually know?
+    cost: 15
+tags:
+  - easy
+version: "0.1"

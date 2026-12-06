@@ -1,0 +1,25 @@
+name: Please mind the platform gap.
+author: commit2main
+category: Reverse Engineering
+attribution: Created by @commit2main
+description: |-
+  I got tired of making Roblox obbies so i decided to try to make one in Unity instead, can you playtest it for me please no discord scam virus I swear 🙂
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{w4sd_c4nt_s4v3_y4_h3r3}
+files:
+  - distrib/mind-the-gap-windows.zip
+  - distrib/mind-the-gap-linux.zip
+hints:
+  - content: |-
+      The game is a Unity Mono build. People mod those all the time.
+    cost: 15
+tags:
+  - easy
+version: "0.1"

@@ -1,0 +1,29 @@
+name: Firmware Mirror
+author: commit2main
+category: Web
+attribution: Created by @commit2main
+description: |-
+  Pablo Eldo Networks keeps every firmware build it has shipped since 2009 in one 238 GiB zip on a community mirror.
+
+  Rumours on Twitter say a factory provisioning config, with the support password every unit ships with, was packed into the archive. Time to hack the school Wi-Fi?
+
+  `http://finals.cyberh4ts.com:22022/pub/firmware/`
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{j4iLbr34k1ng_mY_r0ut3r}
+hints:
+  - content: |-
+      A download doesn't have to start at byte 0. Look at what the server says it supports.
+    cost: 20
+  - content: |-
+      Tools like `remotezip` exist for exactly this.
+    cost: 30
+tags:
+  - easy
+version: "0.1"

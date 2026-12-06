@@ -1,0 +1,27 @@
+name: Needle in a Directory
+author: lgf2111
+category: Misc
+attribution: Created by @lgf2111
+description: >-
+  Somewhere inside this archive lies a single file with the flag, buried under
+  layers of nested, individually password-protected zip files.
+
+
+  **Warning: This archive may contain a zip bomb! Extract at your own risk.**
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{z1p_b0mbs_R_SC4ry}
+files:
+  - distrib/chall.zip
+hints:
+  - content: Are there any dictionary-attack tools that work well here? Better ask my friend John.
+    cost: 10
+  - content: Every archive uses a different password from the same wordlist. Can you automate cracking and extraction?
+    cost: 10
+version: "0.1"

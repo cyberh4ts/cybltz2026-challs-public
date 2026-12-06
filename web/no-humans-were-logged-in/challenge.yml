@@ -1,0 +1,27 @@
+name: No Humans Were Logged In
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: >-
+  The tenant audit says no administrator entered, but support replay counters disagree. Investigate the missing incident token.
+
+
+  `http://45.77.247.35:22009`
+
+
+  `http://5.223.64.53:22009`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{s3rv1c3_4cc0un75_l34v3_hum4n_5h4D0w5}
+hints:
+  - content: "Compare the audit view with its export, then resolve the support reference; the visible summary omits replay context."
+    cost: 10
+  - content: "The snapshot's request fragment keeps every replay header except a masked `X-Act-As`. The UI fragment and the public `/company` page are enough to rebuild that handle."
+    cost: 20
+version: "0.1"

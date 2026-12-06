@@ -1,0 +1,33 @@
+# CTFd sync
+.ctf/config
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+*.tsbuildinfo
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+
+# Build output, logs, local state
+build/
+*.log
+*.sqlite-journal
+.DS_Store
+.remember/
+CLAUDE_CONTEXT.md
+
+# Tracked handout files that match the patterns above
+!rev/lift-only-goes-sideways/distrib/lift_can.log
+!rev/snake/distrib/snake.pyc
+!forensics/shift-change/distrib/station.log

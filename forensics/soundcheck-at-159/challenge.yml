@@ -1,0 +1,24 @@
+name: Soundcheck at 1:59
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: >-
+  The 1:59 recording sounds like a test tone, but its cue display shows the chorus before the intro.
+  Recover the message hidden in the WAV.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{cu3_7h3_r34L_ch0ru5}
+files:
+  - distrib/soundcheck.wav
+hints:
+  - content: "Walk the RIFF chunks in a hex editor, counting the pad byte after odd-sized chunks; a playable WAV can also carry `cue ` and `LIST/adtl` records."
+    cost: 10
+  - content: "Each `labl` starts with a cue ID. Match those IDs to the sample offsets in the `cue ` records before joining the labels for Base64 decoding."
+    cost: 20
+version: "0.2"

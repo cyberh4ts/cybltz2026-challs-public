@@ -1,0 +1,29 @@
+name: blitzLMS
+author: cane
+category: Web
+attribution: Created by @cane
+description: |-
+  It might be pwnable but at least it's better than Brightspace.
+
+  Start your team's own instance with the button on this challenge. blitzLMS 2 uses the same instance.
+value: 300
+type: container
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+  decay_function: logarithmic
+  image: cybltz/blitzlms:finals
+  internal_port: 3000
+  internal_ports: "3000,22"
+  connection_type: http
+  connection_info: Of the two ports above, one is the web app (container port 3000) and the other is SSH (container port 22), so connect with ssh -p PORT blitz@HOST on the SSH port. A new instance comes with a new SSH key.
+  flag_mode: static
+  flag_prefix: CYBLTZ2026{z1psl1ppin_thru_my_f1ng3rs_all_th3_t1me}
+  flag_suffix: ""
+state: visible
+flags:
+  - CYBLTZ2026{z1psl1ppin_thru_my_f1ng3rs_all_th3_t1me}
+tags:
+  - medium
+version: "0.1"

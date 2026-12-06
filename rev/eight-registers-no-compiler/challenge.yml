@@ -1,0 +1,31 @@
+name: Eight Registers, No Compiler
+author: Anonymous
+category: Reverse Engineering
+attribution: Created by Anonymous
+description: |-
+  A compiler vanished, leaving an eight-register interpreter and a courier program. Work out what the
+  program says.
+
+  The handout is three EVMC bytecode images: two samples with known behaviour and `courier.vm`.
+
+  - `hello.vm` output: `HI`
+  - `math.vm` final visible registers: `r0=250 r1=11 r2=5 r3=14`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{31gh7_r3G5_0n3_v01c3}
+files:
+  - distrib/courier.vm
+  - distrib/hello.vm
+  - distrib/math.vm
+hints:
+  - content: "Group `hello.vm` after its magic into four-byte instructions; use its known output to identify load and output opcodes."
+    cost: 10
+  - content: "Use `math.vm` to confirm arithmetic, then emulate eight byte registers with modulo-256 results while running `courier.vm`."
+    cost: 10
+version: "0.1"

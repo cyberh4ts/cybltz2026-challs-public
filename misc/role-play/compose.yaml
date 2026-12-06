@@ -1,0 +1,62 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22024:8080"
+    environment:
+      FLAG: "CYBLTZ2026{n0t_l1k3_1_w4nt3d_t0_g1v3_y0u_th3_p4ss_b4k4}"
+      OLLAMA_API_KEY: "${OLLAMA_API_KEY:?set OLLAMA_API_KEY in the shell, never in a file here}"
+      ADMIN_TOKEN: "${ICHIKO_ADMIN_TOKEN:?set ICHIKO_ADMIN_TOKEN in the shell (openssl rand -hex 16) for admin/dashboard.html}"
+      OLLAMA_MODEL: "gpt-oss:120b"
+      # Team login codes are derived from this and the names in src/teams.txt; print them with
+      # `python3 src/codes.py <TEAM_SEED>`.
+      TEAM_SEED: "d65c7ef398c5ac0cab726e1bfd43c0f2"
+      # Hard stop: the chat closes once estimated spend reaches this.
+      BUDGET_USD: "10"
+      QUOTA_PER_HOUR: "32"
+      MAX_CONCURRENT: "3"
+      # gpt-oss:120b prices in US dollars per million tokens, for the spend estimate.
+      PRICE_INPUT: "0.15"
+      PRICE_CACHED: "0.014"
+      PRICE_OUTPUT: "0.60"
+      # Ollama System One classifier (clef) that rejects replies containing a runnable program.
+      PRICE_JUDGE: "0.24"
+      SESSION_SECRET: "${ICHIKO_SESSION_SECRET:-}"
+    volumes:
+      - ichiko-data:/data
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  ichiko-data:

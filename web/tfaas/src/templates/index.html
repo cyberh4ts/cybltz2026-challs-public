@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <title>TFaaS</title>
+</head>
+<body>
+
+  <main>
+  <div style="margin-block: 50px; text-align: center;"><h1>temporary files as a service!</h1></div>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for message in messages %}{{ message }}{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  <form action="/" method="POST" enctype="multipart/form-data">
+      <input type="file" id="file-upload" name="file">
+      <div style="flex-grow: 1; color: white;">-</div>
+      <input type="submit" value="upload!">
+  </form>
+  <div style="margin-block: 50px; text-align: center;"><h1>y-combinator '27 (5mil seed round)</h1></div>
+  </main>
+</body>
+
+<style>
+  body { color: white; background-image: url("static/background.gif")}
+  main { width: 50% ; margin: auto ; margin-top: 50px; font-family: "Schibsted Grotesk";}
+  h1 { transform: scaleY(2);}
+  form { display: flex ; border: 1px solid black; padding: 20px; background-color: white; color: black}
+  .flash { margin-block: 20px; padding: 12px 16px; background-color: #0a7d2c; color: white; text-align: center; font-family: "Schibsted Grotesk";}
+</style>
+
+</html>
+

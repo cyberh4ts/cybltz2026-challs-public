@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Profile reporting and review — Folio Help{% endblock %}
+{% block content %}
+<section class="docs-shell">
+  <div class="docs-breadcrumb"><a href="{{ url_for('help_center') }}">Help Center</a><span>/</span><span>Safety</span></div>
+  <article class="card docs-article">
+    <p class="eyebrow">Safety</p>
+    <h1>Profile reporting and review</h1>
+    <p class="lead">Reports help us review public pages that may violate Folio's community guidelines. Reviews are performed in an internal staff view of the same profile.</p>
+
+    <h2>What staff see</h2>
+    <p>Reviewers see the public profile as published, alongside a small amount of internal context used by our moderation tools. That extra context is not present when ordinary visitors open the page.</p>
+    <p>The simplified example below shows the parts of the review surface that are relevant to layout compatibility. Internal-only annotations are omitted.</p>
+
+    <pre class="docs-code"><code>&lt;article
+  class=&quot;profile-card card&quot;
+  data-profile-id=&quot;1842&quot;
+  data-review-state=&quot;manual&quot;
+  data-verification=&quot;…&quot;&gt;  &lt;!-- review signature; value redacted --&gt;
+  ...
+&lt;/article&gt;</code></pre>
+
+    <div class="docs-note"><strong>Profile branding during review</strong><p>Saved appearance settings remain enabled so reviewers see the page as its creator intended. Internal review tooling stamps the card with a verification signature and other metadata that ordinary visitors never receive.</p></div>
+
+    <h2>After a report is submitted</h2>
+    <p>The report enters our review queue. Reports don't automatically remove a profile, and reporters aren't shown internal moderation notes or review outcomes for other accounts.</p>
+
+    <h2>For creators using profile branding</h2>
+    <p>Staff review surfaces can include attributes or wrapper state that public visitors never receive. Folio keeps saved branding active so visual issues can be reviewed in context.</p>
+  </article>
+</section>
+{% endblock %}

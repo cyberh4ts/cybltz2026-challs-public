@@ -1,0 +1,43 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22001:8080"
+    # Mounted, not just baked in: BuildKit can reuse a same-size, same-mtime
+    # flag.txt from another challenge's src/ context (e.g. tarball deploys).
+    volumes:
+      - ./src/flag.txt:/flag.txt:ro
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 512
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 2.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/puzzles', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3

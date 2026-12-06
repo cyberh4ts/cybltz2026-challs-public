@@ -1,0 +1,28 @@
+name: Certified Leak
+author: unablebagel
+category: OSINT
+attribution: Created by @unablebagel
+description: >-
+  Northwind Logistics keeps telling everyone how buttoned-up they are. An anonymous
+  tip says otherwise: "They're not as careful as they claim. Check what they forgot
+  to take down."
+
+
+  Start with the public site: northwind-logistics.xyz
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{ct_l0gs_n3ver_forget}
+hints:
+  - content: The public site is clean, but every HTTPS certificate a company has ever requested is a matter of public record.
+    cost: 10
+  - content: crt.sh (or Censys / crt spotter). Read every name in the list, not just the obvious www / mail ones.
+    cost: 10
+  - content: The interesting host is offline now, but offline doesn't mean it's gone.
+    cost: 10
+version: "0.1"

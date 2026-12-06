@@ -1,0 +1,4 @@
+PORTAUTH-LABEL-v1
+layout: express
+paper: A6
+fields: cargo,destination,status

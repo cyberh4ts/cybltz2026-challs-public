@@ -1,0 +1,11 @@
+# Build context is ./src -- keep runtime/local-dev artifacts out of the image.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local-run state that must never be baked into the image.
+keys/integrations/
+data/*.sqlite3
+data/*.sqlite3-wal
+data/*.sqlite3-shm
+data/flask_secret

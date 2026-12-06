@@ -1,0 +1,57 @@
+{% extends "base.html" %} {% block title %}Enrol device | Tessera{% endblock
+title %} {% block content %}
+<div
+  class="mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-sm items-center px-6 py-10"
+>
+  <form method="post" action="{{ url_for('register') }}" class="card w-full">
+    <header>
+      <h2>Enrol device</h2>
+      <p>Register a node and its enrolment secret with the controller.</p>
+    </header>
+    <section class="grid gap-4">
+      {% if msg %}
+      <div
+        class="alert"
+        data-variant="{{ 'default' if ok else 'destructive' }}"
+        role="alert"
+      >
+        <h2>{{ 'Enrolled' if ok else 'Enrolment failed' }}</h2>
+        <section>{{ msg }}</section>
+      </div>
+      {% endif %}
+      <div class="field">
+        <label class="label" for="username">Node ID</label>
+        <input
+          class="input"
+          type="text"
+          id="username"
+          name="username"
+          placeholder="edge-sg-08"
+          autocomplete="off"
+          required
+        />
+      </div>
+      <div class="field">
+        <label class="label" for="password">Enrolment secret</label>
+        <input
+          class="input"
+          type="password"
+          id="password"
+          name="password"
+          placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;"
+          required
+        />
+      </div>
+    </section>
+    <footer class="flex-col items-stretch gap-3">
+      <button type="submit" class="btn w-full">Enrol device</button>
+      <p class="text-sm text-muted-foreground">
+        Already enrolled?
+        <a href="{{ url_for('login') }}" class="underline underline-offset-4"
+          >Attest this node</a
+        >.
+      </p>
+    </footer>
+  </form>
+</div>
+{% endblock content %}

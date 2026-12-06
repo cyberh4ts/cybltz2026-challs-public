@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Projects — Folio{% endblock %}
+{% block content %}
+<div class="settings-layout">
+  {% include '_settings_nav.html' %}
+  <section class="stack">
+    <article class="card settings-card"><div class="settings-header"><p class="eyebrow">Settings</p><h1>Projects</h1><p>Add a small selection of work to your public page. Folio keeps the format intentionally simple.</p></div>
+      {% if projects %}<div class="project-settings-list">{% for project in projects %}<div><div><span class="project-tag">{{ project['tag'] or 'Project' }}</span><strong>{{ project['title'] }}</strong><small>{{ project['description'] }}</small></div><form method="post" action="{{ url_for('delete_project', project_id=project['id']) }}"><button class="button secondary small" type="submit">Remove</button></form></div>{% endfor %}</div>{% else %}<div class="empty-state"><p>You haven't added any projects yet.</p></div>{% endif %}
+    </article>
+    <article class="card settings-card"><h2>Add a project</h2><form method="post"><label>Project title<input name="title" maxlength="80" required></label><label>Short description<textarea name="description" rows="4" maxlength="300"></textarea></label><div class="form-row two"><label>Category<input name="tag" maxlength="40" placeholder="Design, Research, Open source"></label><label>Project link<input name="url" maxlength="200" placeholder="https://…"></label></div><button type="submit">Add project</button></form></article>
+  </section>
+</div>
+{% endblock %}

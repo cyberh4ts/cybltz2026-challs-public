@@ -1,0 +1,27 @@
+name: The Queue Is a Mobius Strip
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: >-
+  A signed visitor ticket reached the priority lane without a bad signature. Find where the kiosk and gate disagree.
+
+
+  `http://45.77.247.35:22008`
+
+
+  `http://5.223.64.53:22008`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{d0ubL3_d3c0d3_5k1pp3d_7h3_l1n3}
+hints:
+  - content: "Compare `kiosk_lane` at issue time with `gate_lane` after presenting the very same signed ticket."
+    cost: 10
+  - content: "A single escaped slash is rejected; escape the percent sign too so the issuer signs an opaque separator, then keep that ticket unchanged."
+    cost: 20
+version: "0.1"

@@ -1,0 +1,35 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.7/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!!**/node_modules",
+			"!!**/dist",
+			"!!**/build",
+			"!!**/.next",
+			"!!**/coverage",
+			"!**/package-lock.json",
+			"!**/npm-shrinkwrap.json",
+			"!**/devcontainer-lock.json",
+			"!**/*.lock",
+			"!**/*.lockb",
+			"!**/*.tsbuildinfo",
+			"!misc/ragebait/src/*.json",
+			"!misc/ragebait/distrib/*.json",
+			"!misc/whackamole/src/answers.json",
+			"!crypto/tessera/src/static/app.css",
+			"!crypto/tessera/src/static/vendor"
+		]
+	},
+	"overrides": [
+		{
+			"includes": ["osint/tessera-hq-docs/src/docs/**"],
+			"formatter": { "enabled": false }
+		}
+	]
+}

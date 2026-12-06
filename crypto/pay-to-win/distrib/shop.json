@@ -1,0 +1,29 @@
+{
+	"name": "FlagShop",
+	"network": "Ethereum Sepolia testnet",
+	"chainId": 11155111,
+	"address": "0x819C70235d87C680e17c1d68560ae3900A966AE2",
+	"explorer": "https://sepolia.etherscan.io/address/0x819C70235d87C680e17c1d68560ae3900A966AE2",
+	"abi": [
+		{
+			"type": "function",
+			"name": "buyFlag",
+			"inputs": [],
+			"outputs": [{ "name": "", "type": "string" }],
+			"stateMutability": "payable"
+		},
+		{
+			"type": "function",
+			"name": "owner",
+			"inputs": [],
+			"outputs": [{ "name": "", "type": "address" }],
+			"stateMutability": "view"
+		}
+	],
+	"rpc": [
+		"https://ethereum-sepolia-rpc.publicnode.com",
+		"https://sepolia.gateway.tenderly.co",
+		"https://rpc.sepolia.ethpandaops.io",
+		"https://0xrpc.io/sep"
+	]
+}

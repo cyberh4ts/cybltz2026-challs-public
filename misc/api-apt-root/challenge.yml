@@ -1,0 +1,20 @@
+name: API-APT 2
+author: cane
+category: Misc
+attribution: Created by @cane
+description: |-
+  You have a foothold on the API-APT box as `legion`. Finish the job and become root.
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{Z2ZGW1703BW-63uv2Tvhdx2iZvJ9xAOB1CKkrF26CRIs-ali3sf3pToFwueJyWJOgAXyMy9lvItS7kijqi1Ubw}
+tags:
+  - easy
+requirements:
+  - API-APT
+version: "0.1"

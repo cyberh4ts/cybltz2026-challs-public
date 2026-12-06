@@ -1,0 +1,30 @@
+name: Parcel 404
+author: Xavierlamjunjie
+category: Web
+attribution: Created by @Xavierlamjunjie
+description: >-
+  ByteExpress has lost parcel CYB-404, but its manifest is restricted to staff.
+
+
+  Investigate the application, understand how its authentication and carrier integrations work, and find a way to access the restricted dispatch data.
+
+
+  `http://45.77.247.35:22005`
+
+
+  `http://5.223.64.53:22005`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{k3y_C0Nfus1onn}
+hints:
+  - content: Carrier integrations create signing references and secrets. Where are they used during authentication?
+    cost: 10
+  - content: The dispatch console lists every queue it can load, including ones the routine status dropdown never mentions.
+    cost: 10
+version: "0.1"

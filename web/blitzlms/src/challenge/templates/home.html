@@ -1,0 +1,15 @@
+<h1 class="h4 mb-3">Assignment submission</h1>
+
+<form class="mb-4" action="/api/upload" method="post" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Assignment archive (.zip)</label>
+    <input class="form-control" type="file" name="file" accept=".zip" required>
+    <div class="form-text">Archives are checked before grading.</div>
+  </div>
+  <button class="btn btn-primary" type="submit">Upload</button>
+</form>
+
+<div class="d-flex gap-2">
+  <a class="btn btn-outline-secondary" href="/verify">View &amp; verify uploads</a>
+  <a class="btn btn-outline-secondary" href="/assignments/{{uuid}}">View graded assignments</a>
+</div>

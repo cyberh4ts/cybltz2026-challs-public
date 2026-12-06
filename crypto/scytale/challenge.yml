@@ -1,0 +1,25 @@
+name: Scytale
+author: unablebagel
+category: Crypto
+attribution: Created by @unablebagel
+description: >-
+  An intercepted courier has vanished, leaving three unreadable message strips
+  behind. The rods used to decipher them are hidden somewhere across two rooms.
+  Search the scene, recover the missing pieces, and use the workbench to uncover
+  the courier's secret before it disappears for good.
+
+
+  `http://45.77.247.35:22000`
+
+
+  `http://5.223.64.53:22000`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - "CYBLTZ2026{Scytale_R0ds!Unwrap#42}"
+version: "0.1"

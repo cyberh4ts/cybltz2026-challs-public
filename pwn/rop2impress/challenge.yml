@@ -1,0 +1,28 @@
+name: ROP2Impress
+author: canairo
+attribution: Created by @canairo
+category: Pwn
+description: >-
+  ropper ropper on the -Wall, who's the slayest of them all?
+
+
+  `nc 45.77.247.35 22004`
+
+
+  `nc 5.223.64.53 22004`
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{5b7a9a9e58ee843e5909d3f00c5f90b639838af76d5f3358b955ed538fb813c2}
+files:
+  - distrib/main
+  - distrib/main.c
+  - distrib/libc.so.6
+  - distrib/ld-linux-x86-64.so.2
+version: "0.1"

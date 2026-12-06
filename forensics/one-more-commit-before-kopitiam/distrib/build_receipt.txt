@@ -1,0 +1,2 @@
+overnight object receipt: d3143b8dfed6
+The branch label was removed after the bundle was sealed.

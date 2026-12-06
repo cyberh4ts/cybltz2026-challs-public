@@ -1,0 +1,19 @@
+name: fraude-code
+author: canairo
+attribution: Created by @canairo
+category: Reverse Engineering
+description: >-
+  opus 6.7 make no mistakes
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{please_bro_just_ten_more_subagents___please_just_five_million_dollars_more_in_tokens_bro}
+files:
+  - distrib/fraude
+version: "0.1"

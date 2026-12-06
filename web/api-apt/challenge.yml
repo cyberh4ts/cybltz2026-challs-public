@@ -1,0 +1,29 @@
+name: API-APT
+author: cane
+category: Web
+attribution: Created by @cane
+description: |-
+  A new APT is on the loose...
+
+  Start your team's own instance with the button on this challenge. API-APT 2 uses the same instance.
+value: 500
+type: container
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+  decay_function: logarithmic
+  image: cybltz/api-apt:finals
+  internal_port: 80
+  internal_ports: "80"
+  connection_type: http
+  connection_info: Stopping the instance and starting a new one resets the box.
+  flag_mode: static
+  flag_prefix: CYBLTZ2026{WtPVgVyVPj3EyLAO3B-pHNUqa-4i7cupnV_51AxVmwpIJ0-gPpnTniNmgzTP6CAuGuW8J_duIhoUDUADm_T89Q}
+  flag_suffix: ""
+state: visible
+flags:
+  - CYBLTZ2026{WtPVgVyVPj3EyLAO3B-pHNUqa-4i7cupnV_51AxVmwpIJ0-gPpnTniNmgzTP6CAuGuW8J_duIhoUDUADm_T89Q}
+tags:
+  - hard
+version: "0.1"

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Deep Dig</title>
+		<link rel="icon" href="data:," />
+		<link rel="preload" href="/fonts/big-shoulders-stencil-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+		<link rel="stylesheet" href="/game.css" />
+		<script src="/game.js" defer></script>
+	</head>
+	<body>
+		<header class="surface">
+			<h1>Deep Dig</h1>
+			<div class="hud">
+				<p class="miner">Miner <strong id="miner">&hellip;</strong></p>
+				<details class="menu" id="save-menu">
+					<summary>Save</summary>
+					<div class="menu-panel">
+						<p>Progress saves in this browser. Download a save file to back it up.</p>
+						<div class="actions">
+							<button type="button" class="hivis" id="download">Download save</button>
+							<button type="button" class="plain" id="load">Load save file</button>
+							<button type="button" class="plain" id="reset">Start over</button>
+						</div>
+						<input type="file" id="save-file" accept=".sav" hidden />
+					</div>
+				</details>
+			</div>
+		</header>
+
+		<main class="site">
+			<section class="ground" aria-label="Mine cross-section">
+				<div class="band" style="--from: 0; --to: 1; --fill: var(--topsoil)"></div>
+				<div class="band" style="--from: 1; --to: 3; --fill: var(--clay)"></div>
+				<div class="band" style="--from: 3; --to: 5; --fill: var(--ochre)"></div>
+				<div class="band" style="--from: 5; --to: 7; --fill: var(--slate)"></div>
+				<div class="band" style="--from: 7; --to: 9; --fill: var(--bedrock)"></div>
+
+				<p class="mark" style="--at: 1">10 coins</p>
+				<p class="mark" style="--at: 3">1,000</p>
+				<p class="mark" style="--at: 5">100,000</p>
+				<p class="mark" style="--at: 7">10 million</p>
+
+				<div class="shaft" aria-hidden="true"><div class="dug"></div></div>
+				<p class="you"><span class="lamp" aria-hidden="true"></span>You are here</p>
+
+				<div class="lode" aria-hidden="true"></div>
+			</section>
+
+			<div class="work">
+				<section>
+					<p class="coins"><span id="coins">0</span> <span id="coins-unit">coins</span></p>
+					<p class="rate">Earning <span id="rate">1 coin</span> a second, for up to an hour while you're away.</p>
+					<button type="button" class="hivis" id="haul">Haul ore</button>
+				</section>
+
+				<section class="kit">
+					<h2>Equipment</h2>
+					<ul id="shop"></ul>
+				</section>
+
+				<section class="motherlode">
+					<h2>The Mother Lode</h2>
+					<p>The flag is down here, under a billion coins of rock.</p>
+					<button type="button" class="gold" id="buy-flag" disabled>Buy the Mother Lode</button>
+				</section>
+			</div>
+		</main>
+
+		<p class="toast" id="toast" role="status" hidden></p>
+
+		<dialog id="flag-dialog">
+			<h2 class="struck">You struck the Mother Lode</h2>
+			<code id="flag"></code>
+			<form method="dialog"><button type="submit" class="gold">Close</button></form>
+		</dialog>
+	</body>
+</html>

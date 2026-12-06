@@ -1,0 +1,7 @@
+Dockerfile
+.dockerignore
+flags/
+solve/
+README.md
+__pycache__/
+*.pyc

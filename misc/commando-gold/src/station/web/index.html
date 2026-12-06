@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Push-up station</title>
+		<link rel="icon" href="data:," />
+		<link rel="stylesheet" href="/static/style.css" />
+	</head>
+	<body data-state="connecting">
+		<canvas id="feed" aria-hidden="true"></canvas>
+		<div class="scrim" aria-hidden="true"></div>
+
+		<main class="board">
+			<section class="readout" aria-live="polite">
+				<p class="count" id="count"></p>
+				<div class="lines">
+					<p class="headline" id="headline">Connecting to the station</p>
+					<p class="detail" id="detail"></p>
+				</div>
+			</section>
+			<p class="clock" id="clock"></p>
+			<button type="button" class="start" id="start">Start</button>
+			<button type="button" class="start" id="end">End session</button>
+		</main>
+
+		<div class="bar" aria-hidden="true">
+			<div class="fill" id="fill"></div>
+			<div class="pace" id="pace"></div>
+		</div>
+
+		<section class="reveal" aria-live="assertive">
+			<p class="flag" id="flag"></p>
+			<p class="reveal-note">Move your hand away to hide it.</p>
+		</section>
+
+		<pre class="debug" id="debug" hidden></pre>
+
+		<script src="/static/app.js"></script>
+	</body>
+</html>

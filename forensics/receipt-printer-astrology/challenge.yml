@@ -1,0 +1,47 @@
+name: Receipt Printer Astrology
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: |-
+  A receipt printer sent static during the blackout, but its serial capture
+  survived. Recover the constellation it tried to print.
+
+  The handout is the logic capture (`uart_capture.txt`, one CSV sample per UART
+  bit period) and the exact RP-5x7 printer font (`font_table.txt`). The capture
+  and raster format are documented below.
+
+  **UART sampling**
+
+  - Each CSV row represents exactly one UART bit period. No oversampling, baud-rate recovery, or center sampling is required.
+  - The capture begins with eight idle-high samples.
+  - Each frame uses 8E1: start=0, eight data bits LSB-first, even parity, and stop=1.
+  - Every 11-bit UART frame is followed by exactly one idle-high inter-frame sample. Start bits are therefore 12 samples apart.
+
+  **RAST format**
+
+  - Offset 0x00, 4 bytes: ASCII RAST.
+  - Offset 0x04, 2 bytes: width as u16 little-endian.
+  - Offset 0x06, 2 bytes: height as u16 little-endian.
+  - Offset 0x08 onward: packed one-bit raster.
+  - Raster bits are packed continuously in row-major order with no byte alignment or padding between rows.
+  - Use exactly width*height pixel bits. Ignore unused trailing bits in the final byte; the generator sets them to zero.
+  - Each character uses five columns followed by one blank separator column. The exact printer alphabet is supplied in font_table.txt.
+  - You may decode the 5x7 cells with font_table.txt or read the rendered receipt visually.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{574r_pr1n73R_457r0l0gy}
+files:
+  - distrib/font_table.txt
+  - distrib/uart_capture.txt
+hints:
+  - content: "After UART decoding, confirm the first four bytes are `RAST`; if not, inspect parity failures and frame alignment."
+    cost: 10
+  - content: "If glyphs look mirrored, separate LSB-first UART byte transmission from MSB-first raster pixels before rendering the 5x7 cells."
+    cost: 20
+version: "0.1"

@@ -1,0 +1,29 @@
+name: Off by One
+author: sbakiras
+category: Crypto
+attribution: Created by @sbakiras
+description: >-
+  Our ECDSA signing service (with SHA-256 and NIST's P-256 curve) passed its audit
+  with flying colors: "Nonces are never reused." We checked, they aren't. But
+  there's something off...check out the two given signatures and retrieve the
+  private signing key. The flag is obtained by XORing the given ciphertext with
+  the retrieved key.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{Not_So_Random_Nonces}
+files:
+  - distrib/distrib.txt
+hints:
+  - content: What does ECDSA need from its nonce besides uniqueness?
+    cost: 10
+  - content: Write out the signing equation for both signatures.
+    cost: 10
+  - content: Two equations, two unknowns.
+    cost: 10
+version: "0.1"

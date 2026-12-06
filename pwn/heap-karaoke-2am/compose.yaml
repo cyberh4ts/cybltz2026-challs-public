@@ -1,0 +1,36 @@
+services:
+  chall:
+    build:
+      context: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22014:9002"
+    environment:
+      FLAG: "CYBLTZ2026{k4r40k3_4f73r_fr33_51nG5_4g41n}"
+    read_only: true
+    init: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    pids_limit: 192
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1.0
+    cap_drop:
+      - ALL
+    ulimits:
+      core: 0
+      nofile:
+        soft: 1024
+        hard: 1024
+    logging:
+      driver: json-file
+      options:
+        max-size: 5m
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "socat", "-T2", "OPEN:/dev/null", "TCP:127.0.0.1:9002"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

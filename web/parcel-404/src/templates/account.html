@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Account - ByteExpress{% endblock %}
+{% block content %}
+<section class="panel account-strip">
+  <div>
+    <p class="eyebrow">Customer account</p>
+    <h1>Account</h1>
+    <p>Signed in as {{ username }}.</p>
+  </div>
+  <div class="actions">
+    <a class="secondary-link" href="{{ url_for('integration_settings') }}">Manage carrier integrations</a>
+    <a class="secondary-link" href="{{ url_for('staff') }}">Open dispatch console</a>
+    <form action="{{ url_for('logout') }}" method="post">
+      <button type="submit">Logout</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

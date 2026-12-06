@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Carrier Integrations - ByteExpress{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>Carrier Integrations</h1>
+  <p class="hint">Carrier webhooks are authenticated with an HS256 signing secret. Use the Signing Reference when a system asks which signing secret to load.</p>
+  <form id="integration-form">
+    <div class="form-grid">
+      <label for="name">Name</label>
+      <input id="name" name="name" pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,47}" maxlength="48" required>
+      <label for="webhook_url">Webhook URL</label>
+      <input id="webhook_url" name="webhook_url" required>
+      <label for="secret">Signing Secret</label>
+      <input id="secret" name="secret" maxlength="128" required>
+    </div>
+    <div class="actions">
+      <button type="submit">Create</button>
+    </div>
+  </form>
+  <h2>Existing Integrations</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Name</th><th>Signing Reference</th><th>Status</th></tr></thead>
+      <tbody id="integrations"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='integrations.js') }}"></script>{% endblock %}

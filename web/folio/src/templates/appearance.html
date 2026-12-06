@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Appearance — Folio{% endblock %}
+{% block content %}
+<div class="settings-layout">
+  {% include '_settings_nav.html' %}
+  <section class="stack">
+    <article class="card settings-card">
+      <div class="settings-header">
+        <p class="eyebrow">Settings</p>
+        <h1>Branding</h1>
+        <p>Give your public page a little personality while keeping the Folio layout consistent.</p>
+      </div>
+
+      <form method="post">
+        <div class="form-row two">
+          <label>Accent color
+            <input type="color" name="accent_color" value="{{ user['accent_color'] or '#2c5144' }}">
+            <small>Used for your avatar and small profile accents.</small>
+          </label>
+          <label>Corner style
+            <select name="corner_style">
+              <option value="compact" {% if user['corner_style'] == 'compact' %}selected{% endif %}>Compact</option>
+              <option value="soft" {% if user['corner_style'] == 'soft' or not user['corner_style'] %}selected{% endif %}>Soft</option>
+              <option value="rounded" {% if user['corner_style'] == 'rounded' %}selected{% endif %}>Rounded</option>
+            </select>
+            <small>Controls the shape of your public profile surface.</small>
+          </label>
+        </div>
+
+        <label>Profile backdrop
+          <input name="backdrop" spellcheck="false" value="{{ user['profile_backdrop'] }}" placeholder="linear-gradient(135deg, #eef2ef, #f7f4ed)">
+          <small>Use a solid color, gradient, or background image value. Leave blank to restore the Folio default.</small>
+        </label>
+
+        <div class="backdrop-examples" aria-label="Backdrop examples">
+          <span>Examples</span>
+          <code>#f3f1eb</code>
+          <code>linear-gradient(135deg, #e7efe9, #f7f1e7)</code>
+        </div>
+
+        <div class="settings-footer">
+          <a class="text-link" href="{{ url_for('profile', username=user['username']) }}">Preview current page ↗</a>
+          <button type="submit">Save branding</button>
+        </div>
+      </form>
+    </article>
+
+    <article class="card help-card">
+      <p class="eyebrow">About profile themes</p>
+      <h3>Designed to travel with your page</h3>
+      <p class="muted">Your saved branding is used anywhere Folio renders your public profile, including previews and review workflows.</p>
+    </article>
+  </section>
+</div>
+{% endblock %}

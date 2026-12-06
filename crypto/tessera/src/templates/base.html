@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Tessera{% endblock title %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}" />
+    {% block head %}{% endblock head %}
+  </head>
+  <body class="bg-background text-foreground font-sans antialiased min-h-screen">
+    <header
+      class="sticky top-0 z-10 flex items-center gap-4 border-b border-border bg-background/70 px-6 py-3 backdrop-blur"
+    >
+      <a
+        href="{{ url_for('index') }}"
+        class="flex items-center gap-2 font-semibold tracking-tight"
+      >
+        <span
+          class="grid size-7 place-items-center rounded-md bg-primary font-mono text-xs font-bold text-primary-foreground"
+          >Ts</span
+        >
+        Tessera
+      </a>
+      <nav class="ml-auto flex items-center gap-1.5">
+        {% if session.get('name') %}
+        <a href="{{ url_for('dashboard') }}" class="btn" data-variant="ghost" data-size="sm">Console</a>
+        <a href="{{ url_for('logout') }}" class="btn" data-variant="outline" data-size="sm">Sign out</a>
+        {% else %}
+        <a href="{{ url_for('login') }}" class="btn" data-variant="ghost" data-size="sm">Attest node</a>
+        <a href="{{ url_for('register') }}" class="btn" data-size="sm">Enrol device</a>
+        {% endif %}
+      </nav>
+    </header>
+    <main>{% block content %}{% endblock content %}</main>
+  </body>
+</html>

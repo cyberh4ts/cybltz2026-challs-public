@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Acme&display=swap" rel="stylesheet">
+    <title>BlitzBook</title>
+</head>
+<body>
+    <div class='main'>
+      <br><br>
+      <img src='static/blitzbook.gif'>
+      <h1>Welcome to BlitzBook!</h1>
+      <h2>The most secure and private social media app!</h2>
+      <p>Upload a signed .html page! We will give you a randomized, one-time-view of the page. After that, it's gone! Check out our public key <a href='/public_key.pem'>here</a>.</p>
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class=flashes>
+          {% for message in messages %}
+            <div>{{ message }}</div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block body %}{% endblock %}
+
+      <hr>
+      <h3>Create new page</h3>
+      <form class='form' method='post' action='/submit' enctype='multipart/form-data'>
+
+        <textarea name="html" placeholder="Insert HTML here..." required></textarea>
+        <div style='margin-inline: 2rem; display: inline-block;'>
+          <div class='cont'>
+            <i>Insert signature...</i><br><br>
+            <input type='file' name='signature' required><br><br>
+          </div>
+
+          <br><br>
+
+          <div class='submit' onclick="this.closest('form').requestSubmit()">Submit</div>
+        </div>
+      </form>
+
+      <hr>
+
+      <i>Proudly brought to you by BlitzBook. BlitzBook --- where our private keys definitely have a reasonable amount of entropy.</i>
+    </div>
+
+</body>
+
+<style> 
+
+  textarea {
+    width: 60%;;
+    height: 500px;
+  }
+
+  .main {
+    width: 60%;
+    margin: auto;
+    text-align: center;
+    font-family: "Acme";
+  }
+
+  .cont {
+    border: 1px solid black;
+    padding: 5px;
+    width: fit-content;
+    float: right;
+  }
+
+  .submit {
+    margin-block: 5rem;
+    padding: 1rem;
+    border: 1px solid black;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .submit:hover {
+    border: 1px solid red;
+    color: red;
+  }
+
+  .form { display: flex ; }
+  
+  .flashes { background-color: red; color: white; padding: 2rem;}
+
+</style>
+</html>
+

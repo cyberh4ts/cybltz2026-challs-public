@@ -1,0 +1,27 @@
+name: Gate Zero
+author: Anonymous
+category: Web
+attribution: Created by Anonymous
+description: >-
+  A passenger was assigned to Terminal Zero, a place the live kiosk denies exists. Find what the kiosk remembers when the network disappears.
+
+
+  `http://45.77.247.35:22006`
+
+
+  `http://5.223.64.53:22006`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{0ffL1n3_b04rd_n3v3r_f0rg07}
+hints:
+  - content: "View the departures page source: it tries to register a script for offline use. Open that script directly."
+    cost: 10
+  - content: "In the worker's install list, compare cached flight records; use the current archive's proof in Dispatch Control's JSON request."
+    cost: 20
+version: "0.1"

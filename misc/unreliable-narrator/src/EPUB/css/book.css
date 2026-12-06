@@ -1,0 +1,30 @@
+body {
+	font-family: serif;
+	max-width: 40em;
+	margin: 2em auto;
+	line-height: 1.6;
+}
+
+h1 {
+	text-align: center;
+	margin-bottom: 2em;
+}
+
+p {
+	margin: 1em 0;
+}
+
+@font-face {
+	font-family: "Narrator";
+	src: url("../fonts/narrator.ttf");
+}
+
+.narrator-clue {
+	font-family: serif;
+	padding: 1em;
+	border: 1px solid currentColor;
+}
+
+.flag-fragment {
+	font-family: serif;
+}

@@ -1,0 +1,25 @@
+name: amazon-warehouse
+author: cane
+category: Pwn
+attribution: Created by @cane
+description: |-
+  7 dollars an hour for this?
+
+  `nc finals.cyberh4ts.com 22029`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+state: visible
+flags:
+  - CYBLTZ2026{e9a0562d09d96f91b9aaca96e14e08f6}
+files:
+  - distrib/amazon
+  - distrib/amazon.c
+  - distrib/libc.so.6
+  - distrib/ld-2.39.so
+tags:
+  - hard
+version: "0.1"

@@ -1,0 +1,26 @@
+name: TF-RCEaaS
+author: cane
+category: Web
+attribution: Created by @cane
+description: |-
+  YC 2026 btw (14 million seed round)
+
+  `http://finals.cyberh4ts.com:22028`
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 15
+  minimum: 250
+state: visible
+flags:
+  - CYBLTZ2026{pr0c_pr0c_pr0c_s4hur}
+files:
+  - distrib/tfaas.zip
+hints:
+  - content: |-
+      https://hxp.io/blog/102/hxp-CTF-2022-sqlite_web/
+    cost: 145
+tags:
+  - hard
+version: "0.1"

@@ -1,0 +1,20 @@
+name: Commando Gold
+author: commit2main
+category: Misc
+attribution: Created by @commit2main
+description: |-
+  Raise your hands if your reservist is coming up soon 🙋‍♂️ Well good for you, we developed an in-house ELISS machine so you can start prepping for IPPT 😃 No $500 if you get gold here but... there might be another reward!
+
+  NOTE: Please ask our crew for the location of the machine if you can't find it. Also, no moving, adjusting, or hacking of the laptop please!! You are meant to solve the challenge by reaching the goal 🫡
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{c0mm4nd0_g0ld_n0_sw34t}
+tags:
+  - easy
+version: "0.1"

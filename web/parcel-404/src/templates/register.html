@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Register - ByteExpress{% endblock %}
+{% block content %}
+<section class="panel narrow centered">
+  <p class="eyebrow">Join the network</p>
+  <h1>Create Account</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <div class="form-grid">
+      <label for="username">Username</label>
+      <input id="username" name="username" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required>
+      <label for="password_confirmation">Confirm password</label>
+      <input id="password_confirmation" name="password_confirmation" type="password" required>
+    </div>
+    <div class="actions">
+      <button type="submit">Register</button>
+      <a class="secondary-link" href="{{ url_for('login') }}">Login</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

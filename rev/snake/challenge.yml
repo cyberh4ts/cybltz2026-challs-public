@@ -1,0 +1,19 @@
+name: Snake
+author: canairo
+attribution: Created by @canairo
+category: Reverse Engineering
+description: >-
+  i actually wanted to make this a proper obfuscator but i got lazy
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{s1mplyth000n}
+files:
+  - distrib/snake.pyc
+version: "0.1"

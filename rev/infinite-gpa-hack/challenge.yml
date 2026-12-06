@@ -1,0 +1,19 @@
+name: Infinite GPA Hack
+author: canairo
+attribution: Created by @canairo
+category: Reverse Engineering
+description: >-
+  WE MAKING IT OUT THE PROVOST'S LIST WITH THIS ONE 🔥🔥🔥🔥
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{inf1n1t3_gp4_gl1tch}
+files:
+  - distrib/hack.py
+version: "0.1"

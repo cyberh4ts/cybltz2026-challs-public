@@ -1,0 +1,26 @@
+name: Free RAM Cleaner
+author: commit2main
+category: Forensics
+attribution: Created by @commit2main
+description: |-
+  my friend downloaded a "free RAM cleaner" from some telegram channel and now all his files end in `.lockd` 💀 IT unplugged the network cable and took a memory dump before shutting it down. the program literally says it wipes the key the moment it's done using it, so the files are gone forever... right?
+
+  NOTE: the Volatility 3 symbol table for the dump's kernel is included, so pass `-s symbols` and you won't need to download anything else.
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{d0nt_cl34n_r4m_plz}
+files:
+  - distrib/free-ram-cleaner.tar.xz
+hints:
+  - content: |-
+      it wiped its own copy of the key, but OpenSSL expanded that key into something else first. look up how the cold boot attack found AES keys in RAM
+    cost: 60
+tags:
+  - medium
+version: "0.1"

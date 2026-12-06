@@ -1,0 +1,20 @@
+name: "Unreliable Narrator: The Collector's Edition"
+author: unablebagel
+category: Misc
+attribution: Created by @unablebagel
+description: >-
+  Another edition?! My eyes are tired already...
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{FGFIBCKJJMOADITIKXBBZYVRPVTJXV}
+files:
+  - distrib/unreliable-narrator.epub
+requirements:
+  - "Unreliable Narrator"
+version: "0.1"

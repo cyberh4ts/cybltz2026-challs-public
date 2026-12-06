@@ -1,0 +1,28 @@
+name: Lean Proofs
+author: canairo
+attribution: Created by @canairo
+category: Pwn
+description: >-
+  formalized entirely in Lean, and its newer fork, Yung Lean.
+
+
+  `nc 45.77.247.35 22002`
+
+
+  `nc 5.223.64.53 22002`
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{2b0c52a2c9d9136c46de9217e44b4633928b8cf9}
+files:
+  - distrib/proof
+  - distrib/proof.c
+  - distrib/libc.so.6
+  - distrib/ld-linux-x86-64.so.2
+version: "0.1"

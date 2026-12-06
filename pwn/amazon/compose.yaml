@@ -1,0 +1,48 @@
+services:
+  chall:
+    build: ./src
+    ports:
+      - "${CHALLENGE_BIND_IP:-127.0.0.1}:22029:1337"
+    volumes:
+      - ./src/flag.txt:/app/flag.txt:ro
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 2048
+    # The intended solve extends the heap past a ~1 GB offset, so one in-flight
+    # exploit holds ~2 GB. This cap fits a couple of concurrent solves and acts
+    # as a throttle: further concurrent exploits are OOM-killed (socat forks, so
+    # they just reconnect) instead of taking down the host. Raise it if the
+    # deploy host has the RAM to serve more teams at once.
+    mem_limit: 4g
+    memswap_limit: 4g
+    cpus: 2.0
+    ulimits:
+      core: 0
+      nofile:
+        soft: 8192
+        hard: 8192
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - bash
+        - -c
+        - exec 3<>/dev/tcp/127.0.0.1/1337
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

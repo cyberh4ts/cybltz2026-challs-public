@@ -1,0 +1,28 @@
+name: Tessera
+author: commit2main
+category: Crypto
+attribution: Created by @commit2main
+description: |-
+  gm. we just shipped the most important primitive in security since TLS. 🚀
+
+  Tessera: zero-trust identity for the agentic era. your agents attest to the controller with a challenge-response handshake, so NO secret ever touches the wire. military-grade AES, unbreakable by construction. this is Stripe for trust.
+
+  the deployment manifest sits behind the controller console and literally nobody holds the root enrolment secret, not even me. that's not a gap, that's the moat. 😤
+
+  we go live tomorrow and the round's already 4x oversubscribed. every solo GP is in my DMs and a16z won't leave the group chat. if you're still rolling your own auth in 2026, idk what to tell you. LFG 🧵
+
+  NOTE: You do not need to know tessera-hq/docs (OSINT) to solve the challenge, and it does not provide helpful information for that challenge!
+
+  `http://finals.cyberh4ts.com:22021`
+value: 100
+type: dynamic
+extra:
+  initial: 100
+  decay: 15
+  minimum: 50
+state: visible
+flags:
+  - CYBLTZ2026{n3v3r_r0ll_y0ur_0wn_cfb8_1v}
+tags:
+  - easy
+version: "0.1"

@@ -1,0 +1,28 @@
+name: tessera-hq/docs
+author: commit2main
+category: OSINT
+attribution: Created by @commit2main
+description: |-
+  gm. docs are live. 📚
+
+  we shipped a full docs site in one sprint because we only hire cracked engineers (and one intern who's learning fast 🙏). it's served from our own storage at the edge, so it loads faster than your entire stack.
+
+  NOTE: You do not need to know Tessera (Crypto) to solve the challenge, and it does not provide helpful information for that challenge!
+
+  `https://tessera-docs.sit-cyberh4ts.workers.dev`
+value: 300
+type: dynamic
+extra:
+  initial: 300
+  decay: 15
+  minimum: 150
+state: visible
+flags:
+  - CYBLTZ2026{1_L0v3_squ45H_m3rg1ng}
+hints:
+  - content: |-
+      Squash merging decides what lands on main. It doesn't touch the branch the PR came from.
+    cost: 60
+tags:
+  - medium
+version: "0.1"

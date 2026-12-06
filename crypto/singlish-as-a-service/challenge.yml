@@ -1,0 +1,25 @@
+name: Singlish as a Service
+author: Anonymous
+category: Crypto
+attribution: Created by Anonymous
+description: >-
+  A station kiosk turned familiar phrases into tiny tokens. The morning and evening cards survived;
+  recover the missing midnight announcement.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{d0n7_pL4y_pL4y}
+files:
+  - distrib/midnight.sas
+  - distrib/phrase_cards.txt
+hints:
+  - content: "Treat each pipe-delimited card entry as one token; substituting individual letters will misalign the midnight stream."
+    cost: 10
+  - content: "Build the code-to-plain mapping from current cards, then expand the midnight tokens in order and join without pipe characters."
+    cost: 20
+version: "0.1"

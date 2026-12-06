@@ -1,0 +1,5 @@
+pypykatz
+dpapick3
+pykeepass
+pycryptodome
+impacket

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Account — Folio{% endblock %}
+{% block content %}
+<div class="settings-layout">
+  {% include '_settings_nav.html' %}
+  <section class="stack">
+    <article class="card settings-card"><div class="settings-header"><p class="eyebrow">Settings</p><h1>Account</h1><p>Manage sign-in details for @{{ user['username'] }}.</p></div><form method="post"><label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label><label>New password<input type="password" name="new_password" minlength="8" autocomplete="new-password" required><small>Use at least 8 characters.</small></label><button type="submit">Update password</button></form></article>
+    <article class="card subdued-card"><h3>Account information</h3><dl class="info-list"><div><dt>Username</dt><dd>@{{ user['username'] }}</dd></div><div><dt>Member since</dt><dd>{{ user['created_at'][:10] if user['created_at'] else '—' }}</dd></div></dl></article>
+  </section>
+</div>
+{% endblock %}

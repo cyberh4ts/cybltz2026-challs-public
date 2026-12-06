@@ -1,0 +1,7 @@
+Dockerfile
+.dockerignore
+flag.txt
+__pycache__/
+*.pyc
+folio.db
+.git/

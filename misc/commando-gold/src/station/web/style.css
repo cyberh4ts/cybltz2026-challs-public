@@ -1,0 +1,282 @@
+@font-face {
+	font-family: "Big Shoulders Display";
+	src: url("/static/fonts/big-shoulders-display-800.woff2") format("woff2");
+	font-weight: 800;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Barlow";
+	src: url("/static/fonts/barlow-400.woff2") format("woff2");
+	font-weight: 400;
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Barlow";
+	src: url("/static/fonts/barlow-500.woff2") format("woff2");
+	font-weight: 500;
+	font-display: block;
+}
+
+:root {
+	--ink: #000;
+	--paper: #fff;
+	--muted: rgb(255 255 255 / 0.68);
+	--cobalt: #3355ff;
+	--gold: #e8b84a;
+	--edge: clamp(24px, 4vw, 64px);
+	--bar: 10px;
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+html,
+body {
+	height: 100%;
+	overflow: hidden;
+	background: var(--ink);
+	color: var(--paper);
+	font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	cursor: default;
+	user-select: none;
+}
+
+#feed {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+
+/* Darkens the lower part of the feed so the readout stays legible. */
+.scrim {
+	position: fixed;
+	inset: 0;
+	background: linear-gradient(
+		to top,
+		rgb(0 0 0 / 0.78) 0%,
+		rgb(0 0 0 / 0.35) 38%,
+		rgb(0 0 0 / 0) 62%
+	);
+	pointer-events: none;
+}
+
+.board {
+	position: fixed;
+	inset: 0;
+	padding: var(--edge);
+	padding-bottom: calc(var(--edge) + var(--bar));
+	display: grid;
+	grid-template-columns: 1fr auto;
+	grid-template-rows: 1fr auto;
+	align-items: end;
+	gap: 0 var(--edge);
+}
+
+.readout {
+	grid-column: 1;
+	grid-row: 2;
+	display: flex;
+	align-items: flex-end;
+	gap: clamp(16px, 2.5vw, 40px);
+	min-width: 0;
+}
+
+.count {
+	font-family: "Big Shoulders Display", "Bahnschrift", sans-serif;
+	font-weight: 800;
+	font-size: clamp(140px, 34vh, 420px);
+	line-height: 0.74;
+	letter-spacing: -0.01em;
+	font-variant-numeric: tabular-nums;
+	transform-origin: left bottom;
+}
+
+/* The target, drawn in outline so it never reads as a live count. */
+body[data-state="idle"] .count {
+	color: transparent;
+	-webkit-text-stroke: 3px var(--paper);
+}
+
+.count.bump {
+	animation: bump 180ms ease-out;
+}
+
+@keyframes bump {
+	from {
+		transform: translateY(-0.04em) scale(1.035);
+		color: #c9d3ff;
+	}
+}
+
+.lines {
+	max-width: 34ch;
+	padding-bottom: 0.2em;
+}
+
+.headline {
+	font-size: clamp(22px, 3.2vh, 34px);
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.detail {
+	margin-top: 0.45em;
+	font-size: clamp(16px, 2.2vh, 22px);
+	line-height: 1.45;
+	color: var(--muted);
+}
+
+.detail:empty {
+	display: none;
+}
+
+.clock {
+	grid-column: 2;
+	grid-row: 2;
+	font-family: "Big Shoulders Display", "Bahnschrift", sans-serif;
+	font-weight: 800;
+	font-size: clamp(64px, 13vh, 150px);
+	line-height: 0.78;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+
+.clock.final {
+	color: var(--cobalt);
+	text-shadow: 0 0 1px rgb(255 255 255 / 0.4);
+}
+
+.start {
+	grid-column: 2;
+	grid-row: 1;
+	align-self: start;
+	justify-self: end;
+	font: inherit;
+	font-size: 20px;
+	font-weight: 500;
+	color: var(--paper);
+	background: rgb(0 0 0 / 0.35);
+	border: 1.5px solid rgb(255 255 255 / 0.7);
+	border-radius: 999px;
+	padding: 0.6em 1.6em;
+	cursor: pointer;
+	display: none;
+}
+
+.start:hover {
+	background: var(--paper);
+	color: var(--ink);
+}
+
+.start:focus-visible {
+	outline: 3px solid var(--cobalt);
+	outline-offset: 3px;
+}
+
+body[data-state="idle"] #start,
+body[data-state="result"].passed #end {
+	display: block;
+}
+
+/* Progress along the bottom edge: hold, countdown, reps or the time left. */
+.bar {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: var(--bar);
+	background: rgb(255 255 255 / 0.14);
+}
+
+.fill {
+	height: 100%;
+	width: 0;
+	background: var(--cobalt);
+	transition: width 120ms linear;
+}
+
+.pace {
+	position: absolute;
+	top: -8px;
+	bottom: 0;
+	width: 2px;
+	margin-left: -1px;
+	background: var(--paper);
+	display: none;
+}
+
+body[data-state="active"] .pace {
+	display: block;
+}
+
+body.passed .count {
+	color: var(--gold);
+}
+
+body.passed .fill {
+	background: var(--gold);
+}
+
+/* Shown only while the camera is covered after a pass. */
+.reveal {
+	position: fixed;
+	inset: 0;
+	display: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2.5vh;
+	padding: var(--edge);
+	background: var(--ink);
+	text-align: center;
+}
+
+body.revealing .reveal {
+	display: flex;
+}
+
+.flag {
+	font-family: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+	font-size: clamp(22px, 3.4vw, 60px);
+	line-height: 1.25;
+	color: var(--gold);
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+.reveal-note {
+	font-size: clamp(16px, 2.2vh, 22px);
+	color: var(--muted);
+}
+
+.debug {
+	position: fixed;
+	top: 12px;
+	left: 12px;
+	padding: 8px 10px;
+	background: rgb(0 0 0 / 0.6);
+	font:
+		13px / 1.4 "Consolas",
+		ui-monospace,
+		monospace;
+	color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.count.bump {
+		animation: none;
+	}
+	.fill {
+		transition: none;
+	}
+}
+
+.count:empty {
+	display: none;
+}

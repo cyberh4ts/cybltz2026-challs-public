@@ -1,0 +1,27 @@
+name: Packet Kueh
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: |-
+  Seven wrappers crossed the wire, but not every one belongs to the courier's order. Recover the
+  message inside the authentic wrappers.
+
+  The courier's assembly card reads: start with record ID 0 and follow each record's next field
+  until 255 (END).
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{l4y3r5_b3f0r3_f1ll1nG}
+files:
+  - distrib/packet_kueh.pcap
+hints:
+  - content: "In Wireshark, filter for UDP frames containing `PKUEH|` and inspect the application payload rather than packet arrival order."
+    cost: 10
+  - content: "CRC32 covers the bytes before the final pipe and checksum; reject failures before building an ID-to-next map from record zero."
+    cost: 20
+version: "0.1"

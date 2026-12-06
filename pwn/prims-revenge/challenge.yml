@@ -1,0 +1,28 @@
+name: Prims Revenge
+author: canairo
+attribution: Created by @canairo
+category: Pwn
+description: >-
+  chudding out
+
+
+  `nc 45.77.247.35 22020`
+
+
+  `nc 5.223.64.53 22020`
+value: 500
+type: dynamic
+logic: any
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{bee9662e5540ba718cc648f996613261}
+files:
+  - distrib/main
+  - distrib/main.c
+  - distrib/libc.so.6
+  - distrib/ld-linux-x86-64.so.2
+version: "0.1"

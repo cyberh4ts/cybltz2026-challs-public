@@ -1,0 +1,26 @@
+name: The Packet That Took the Stairs
+author: Anonymous
+category: Forensics
+attribution: Created by Anonymous
+description: >-
+  A maintenance command crossed a low-MTU tunnel in pieces. Use the corrected incident time from 94
+  Seconds Earlier to recover its receipt.
+value: 500
+type: dynamic
+extra:
+  initial: 500
+  decay: 40
+  minimum: 50
+state: hidden
+flags:
+  - CYBLTZ2026{fr4gm3n75_74k3_7h3_5741rS}
+files:
+  - distrib/stairs.pcap
+hints:
+  - content: "Every maintenance host uses the same IPv4 ID. A datagram is identified by source, destination, protocol and ID together; Wireshark reassembles on all four."
+    cost: 10
+  - content: "Several reassembled records match the incident from Part 1. Compute CRC-32 over the bytes before `|crc32=` for each; only one is intact."
+    cost: 20
+requirements:
+  - 94 Seconds Earlier
+version: "0.2"
